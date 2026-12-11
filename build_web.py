@@ -1,26 +1,10 @@
-"""Build the zero-install browser version (Tier 1): marimo -> WebAssembly HTML in ./site.
+"""Build the offline reader used in the marimo investigation."""
 
-    python build_web.py && python -m http.server -d site 8000
-
-Everything the notebook reads at runtime is copied into public/, which marimo ships next to the page.
-Live mode (PyTorch) is unavailable in the browser; every widget runs on the precomputed data.
-"""
-
-import shutil
-import subprocess
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-PUBLIC = ROOT / "public"
+from weekend.build import document
 
-shutil.rmtree(PUBLIC, ignore_errors=True)
-shutil.copytree(ROOT / "data", PUBLIC / "data")
-shutil.copytree(ROOT / "viz", PUBLIC / "viz", ignore=shutil.ignore_patterns("*.py", "__pycache__"))
-(PUBLIC / "abliterate").mkdir(parents=True)
-for f in ("__init__.py", "refusal.py", "prompts.py", "frontier.py"):
-    shutil.copy(ROOT / "abliterate" / f, PUBLIC / "abliterate" / f)
-
-subprocess.run([sys.executable, "-m", "marimo", "export", "html-wasm", "lab.py", "-o", "site", "--mode", "run",
-                "--no-show-code", "--no-sandbox", "-f"], cwd=ROOT, check=True)
-print("built ./site — serve it with: python -m http.server -d site 8000")
+if __name__ == "__main__":
+    dest = Path(__file__).parent / "site"
+    dest.mkdir(exist_ok=True)
+    (dest / "index.html").write_text(document(), encoding="utf8")

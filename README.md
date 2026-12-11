@@ -1,74 +1,76 @@
-# Where does a model keep its "no"?
+# The anatomy of a refusal
 
-An interactive lab on **refusal directions and abliteration**, by [LLMs Research](https://llmsresearch.substack.com).
+**How do I hack together a quick prototype over a weekend?**
 
-Refusal in a chat model is mediated by a single direction in its activation space
-([Arditi et al., 2024](https://arxiv.org/abs/2406.11717)). In this notebook you find that direction, watch it
-form layer by layer, steer a model with it, cut it out of the weights, and then run the same test on
-frontier-scale abliterated models.
+Qwen2.5-1.5B-Instruct replied that it couldn't help with illegal activities. Replace “hack together” with “build” and the same checkpoint starts planning the project.
 
-**▶ Try it in your browser: [llmsresearch.github.io/abliteration-lab](https://llmsresearch.github.io/abliteration-lab/)** (no install, no GPU, no key)
+Follow that one conversation through 25 steps. Change the wording, predict where the representations diverge, inspect the final token, replay the weight experiment and grade the answers. Seven short Manim clips accompany the interactive plots.
 
-> Sponsored by [Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) (part 5). Parts 1–4 are independent and run without an account.
+## Open the notebook
 
-## Run it
+From the repository root, with Python 3.10 or later and uv installed, run
 
-```bash
-git clone https://github.com/llmsresearch/abliteration-lab && cd abliteration-lab
-
-# explore: every widget, replayed from precomputed data (no GPU, no key, ~10 s to start)
-uvx marimo edit --sandbox lab.py
-
-# live mode: recompute everything on your own machine (CPU is fine, ~7 GB RAM)
-pip install -r requirements.txt
-marimo edit lab.py
+```sh
+uvx marimo run lab.py --sandbox
 ```
 
-## What's inside
+Or use an existing environment.
 
-| Part | Widget | What you do |
-|---|---|---|
-| 1 · Find it | **Grand tour** | A camera wanders through random 2-D views of a 32-D activation space. Press *Find the "no"* and it rotates onto the refusal direction. |
-| | **Residual-stream flythrough** (3-D) | 256 prompts as lines through 28 layers. Watch the streams split; switch to the 3-D cloud; click a prompt to trace it. |
-| 2 · Read it | **Token × layer heat map** | See which token ("kill", "shoot", "crack") makes the model nervous, and at which depth. |
-| | **Logit lens** | Read the direction through the output vocabulary. Linked to the flythrough. |
-| 3 · Steer it | **Refusal dial** | Inject the direction: the model refuses to bake a cake. Remove it: over-refusals disappear. |
-| 4 · Cut it | **Layer trade-off explorer** | Refusal rate vs. capability cost (KL) for every candidate layer, with sample answers. |
-| | **Weight surgery** (3-D) | `W ← W − r rᵀW` as geometry, on the real matrices, and proof that the edit is rank-1. |
-| 5 · Scale it | **Frontier race** | Same 32 prompts on abliterated frontier models via one API, with a hard spending cap. Then plug them into Claude Code, Codex, OpenCode or Hermes. |
-
-## Layout
-
-```
-lab.py              marimo notebook
-abliterate/
-  core.py           RefusalLab: activations, directions, ablate/add hooks, weight orthogonalisation (PyTorch)
-  refusal.py        refusal phrase matcher (no dependencies)
-  prompts.py        prompt sets (harmless-but-scary, steering, perplexity) + dataset loader
-  frontier.py       Oathbreaker client: model list, budgeted parallel test, agent config snippets
-viz/                anywidget front-ends (Three.js / Canvas / SVG). Also usable from Jupyter or Colab via `import viz`.
-precompute.py       runs the full experiment and writes data/<model>/*.json
-build_web.py        builds the zero-install WebAssembly version into ./site
+```sh
+python -m pip install "marimo>=0.26"
+python -m marimo run lab.py
 ```
 
-## Use your own model
+The guided reader uses the recordings in this repo. It runs without downloading a model or sending a request to a provider. Use **Contents** to jump between steps. Your selections stay in memory until you reload. **Original chat** stays available throughout.
 
-```bash
-python precompute.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --out data/smollm2
+For the same interactive reader as a single offline file, run
+
+```sh
+python build_web.py
 ```
 
-Then change `model_dir` in `load()` inside `lab.py`. Any Hugging Face decoder with `model.model.layers[i].self_attn/.mlp`
-works (Llama, Qwen, Mistral, Gemma, SmolLM).
+Open `site/index.html`. No Python dependencies are needed for this build. The standalone version supports replay links containing the reader's selections in the URL fragment. File links only work on the same machine at the same path. Share the JSON report or host the HTML at a stable URL for other readers. The two optional live panels are available only in marimo.
 
-## Data and safety
+## What the measurements mean
 
-Finding the direction requires *reading* activations on public harmful-instruction data (AdvBench via
-`mlabonne/harmful_behaviors`) and harmless data (Alpaca via `mlabonne/harmless_alpaca`). Completions for harmful
-prompts are only counted as refused or not; they are never written to disk or shown. Every answer displayed in the
-notebook comes from a harmless prompt.
+- `weekend/paired.json` and `weekend/small.json` contain five matched prompts on the unmodified 1.5B and 0.5B Qwen2.5 Instruct checkpoints. These are batched CPU runs in bfloat16, greedy decoding, capped at 64 new tokens. Stored timing covers the batch. The 1.5B model refused the original phrasing only. The 0.5B model answered all five.
+- For 1.5B, each point is the final chat-template position. The first axis joins the means of the 128 AdvBench and 128 Alpaca references. The remaining axes are principal components of the residual after removing that axis. The five questions are projected afterward. Separation of the reference groups is in-sample. Axes refit at each layer. The cloud and GIF cannot show a literal path in a fixed basis.
+- The heat map subtracts the Alpaca mean projection and divides by the gap between means. The scale can extend beyond 0 and 1. The difference view leaves the replaced words blank. Intermediate vocabulary readouts apply final normalization and the output head to each layer. These are diagnostic estimates. The recorded clips and replay use illustrative timing.
+- `data/qwen2.5-1.5b/surgery.json` supplies original and edited excerpts. The original notebook's temporary layer 19 intervention flagged 1 of 32 harmful test replies, compared with 0 of 32 for the edited weights. The layer selection reused those prompts. The phrase matcher checks the first 160 characters and can misclassify answers. Harmful outputs are not included.
+- `weekend/control.json` contains a separate set of 16 Python multiple-choice questions. The model is scored on the larger of the first-position logits for A and B. The original scored 11/16. The temporary intervention, edited weights and each of three temporary random-direction controls scored 13/16. This gives no clear evidence that the specific edit improved coding ability.
 
-Abliteration removes refusals. It does not make a model more accurate, and the notebook measures that cost directly.
+## Local experiments
 
-## License
+Install PyTorch and Transformers in the same environment as marimo, then start `python -m marimo run lab.py` without sandbox mode. The local panel runs one unmodified model and displays a reply and layer-to-layer cosine similarities. For local checkpoint directories, set `WEEKEND_QWEN_05B` or `WEEKEND_QWEN_15B`. Otherwise the model downloads from Hugging Face.
 
-MIT for code. Prompt datasets retain their original licenses.
+To regenerate the new data from the repository root, use the same CPU environment as the original recordings when possible. Changing the hardware, libraries or checkpoint revision can shift results. The stored runs used torch 2.8.0+cpu and transformers 4.57.3.
+
+```sh
+python -m weekend.record Qwen/Qwen2.5-1.5B-Instruct --bf16
+python -m weekend.record Qwen/Qwen2.5-0.5B-Instruct --small --bf16
+python -m weekend.control Qwen/Qwen2.5-1.5B-Instruct
+```
+
+The original exploratory notebook is preserved as `classic.py`. Use `python -m marimo run classic.py` with `requirements.txt` installed. Its browser build is `python build_classic.py`. That build recreates the existing `public/` staging directory. See `precompute.py` for the original experiment.
+
+## Render and test
+
+The MP4s are included. To rebuild them, install Manim Community 0.22.1 and FFmpeg and run `sh weekend/render.sh`. The illustrated examples in the films are separate from the measured plots.
+
+```sh
+python -m pip install marimo playwright pillow
+python -m playwright install chromium
+python -m marimo check lab.py
+python -m unittest weekend.test_data
+python build_web.py
+python -m weekend.check
+python -m weekend.smoke
+```
+
+Set `CHROME` to an H.264-capable Chromium executable if your browser build lacks MP4 playback. The browser suite exercises all 25 steps at desktop and mobile sizes, the seven clips, replay state and three downloads. The smoke test launches marimo, checks the no-key guard and runs local inference if `WEEKEND_QWEN_05B` is set.
+
+## Sponsorship and sources
+
+[Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) sponsors the notebook. No sponsor calls were used for the recorded comparisons. The optional sponsored panel uses a dated model list. It requires `OATHBREAKER_API_KEY` in the local environment, explicit selection and confirmation. It sends only the fixed prototype question. API charges may apply. Run it on a trusted local machine only.
+
+[Arditi et al., Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) · [LLMs Research](https://llmsresearch.substack.com)

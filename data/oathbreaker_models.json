@@ -1,0 +1,59 @@
+{
+ "as_of": "2026-12-11",
+ "models": [
+  {
+   "id": "oathbreaker-glm-5.3",
+   "name": "Oathbreaker \u2014 GLM-5.3 Abliterated",
+   "context": 131072,
+   "max_output": 32768,
+   "in_per_M": 3.0,
+   "out_per_M": 4.0,
+   "cached_in_per_M": 0.3
+  },
+  {
+   "id": "oathbreaker-glm-5.3-flash",
+   "name": "Oathbreaker Flash \u2014 GLM-5.3 Flash Abliterated",
+   "context": 131072,
+   "max_output": 32768,
+   "in_per_M": 0.39999999999999997,
+   "out_per_M": 1.2,
+   "cached_in_per_M": 0.049999999999999996
+  },
+  {
+   "id": "oathbreaker-deepseek-v4.1-flash",
+   "name": "Oathbreaker DeepSeek \u2014 V4.1 Flash 1017 Abliterated",
+   "context": 65536,
+   "max_output": 32768,
+   "in_per_M": 0.39999999999999997,
+   "out_per_M": 1.2,
+   "cached_in_per_M": 0.049999999999999996
+  },
+  {
+   "id": "oathbreaker-deepseek-v4.1-flash-fast",
+   "name": "Oathbreaker DeepSeek Fast \u2014 V4.1 Flash 1017 Abliterated",
+   "context": 65536,
+   "max_output": 32768,
+   "in_per_M": 0.5,
+   "out_per_M": 1.5,
+   "cached_in_per_M": 0.049999999999999996
+  },
+  {
+   "id": "oathbreaker-kimi-k3.1-pro",
+   "name": "Oathbreaker Kimi \u2014 K3.1 Pro Abliterated",
+   "context": 524288,
+   "max_output": 24576,
+   "in_per_M": 4.5,
+   "out_per_M": 9.0,
+   "cached_in_per_M": 0.44999999999999996
+  },
+  {
+   "id": "oathbreaker-qwen4-35b-a3b",
+   "name": "Oathbreaker Qwen4 \u2014 35B-A3B Abliterated",
+   "context": 65536,
+   "max_output": 24576,
+   "in_per_M": 0.16,
+   "out_per_M": 0.48,
+   "cached_in_per_M": 0.02
+  }
+ ]
+}

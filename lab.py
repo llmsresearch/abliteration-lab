@@ -117,6 +117,7 @@ def _(Path, anywidget, json, mo, sys, traitlets):
     meta = load("meta")
     return (
         Flythrough, GrandTour, LogitLens, SteeringDial, TokenHeatmap, Tradeoff, WeightSurgery, is_refusal, load, meta,
+        read_text,
     )
 
 
@@ -356,15 +357,34 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    load_btn = mo.ui.run_button(label="Load model and find the direction", kind="success")
-    load_btn
+def _(mo, sys):
+    import importlib.util as _iu
+
+    load_btn = None
+    if sys.platform == "emscripten":
+        _out = mo.callout(mo.md(
+            "**Live mode runs on your own machine.** This browser version replays the precomputed results; "
+            "PyTorch can't run inside a web page. To load the model and use your own prompts:\n\n"
+            "```bash\n"
+            "git clone https://github.com/llmsresearch/abliteration-lab && cd abliteration-lab\n"
+            "pip install -r requirements.txt\n"
+            "marimo edit lab.py\n"
+            "```"
+        ), kind="info")
+    elif _iu.find_spec("torch") is None or _iu.find_spec("transformers") is None:
+        _out = mo.callout(mo.md(
+            "**Live mode needs PyTorch and Transformers.** Run `pip install -r requirements.txt` in this "
+            "environment, then restart the notebook."
+        ), kind="info")
+    else:
+        load_btn = _out = mo.ui.run_button(label="Load model and find the direction", kind="success")
+    _out
     return (load_btn,)
 
 
 @app.cell(hide_code=True)
 def _(load_btn, meta, mo):
-    mo.stop(not load_btn.value)
+    mo.stop(load_btn is None or not load_btn.value)
     with mo.status.spinner(title="Loading model…", subtitle="then reading activations for 128 prompts"):
         from abliterate.core import RefusalLab
         from abliterate.prompts import load_instruction_sets
@@ -483,26 +503,33 @@ def _(mo):
     [Oathbreaker](https://oathbreaker.ai/r/llmsresearch) hosts abliterated versions of today's strongest open-weight
     models behind one OpenAI-compatible endpoint, and every new account gets **$1 of free API credit** when it creates
     its first key. That is enough to run the exact test from Parts 2–4 on several frontier models and compare them
-    with the small model you just cut. The price list below is fetched live, no key needed.
+    with the small model you just cut. The price list below needs no key.
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(mo):
+def _(json, mo, read_text, sys):
     from abliterate import frontier
 
+    in_browser = sys.platform == "emscripten"
+    _note = None
     try:
+        if in_browser:  # the API sends no CORS headers, so a web page can't call it
+            raise RuntimeError("browser")
         frontier_models = frontier.list_models()
-        _tbl = mo.ui.table(
-            [{"model": m["id"], "context": f"{m['context']:,}", "$ / M in": round(m["in_per_M"], 2),
-              "$ / M out": round(m["out_per_M"], 2), "$ / M cached in": round(m["cached_in_per_M"], 3)}
-             for m in frontier_models], selection=None, page_size=10)
     except Exception as _e:
-        frontier_models = []
-        _tbl = mo.callout(f"Could not reach oathbreaker.ai/v1/models ({_e}). Part 5 needs internet.", kind="warn")
-    _tbl
-    return frontier, frontier_models
+        _snap = json.loads(read_text("data/oathbreaker_models.json"))
+        frontier_models = _snap["models"]
+        _note = mo.md(f"<span style='color:#8a91a3;font-size:12px'>Price snapshot from {_snap['as_of']}"
+                      + ("" if in_browser else f" (live list unavailable: {_e})")
+                      + ". Current prices: [oathbreaker.ai](https://oathbreaker.ai/r/llmsresearch).</span>")
+    _tbl = mo.ui.table(
+        [{"model": m["id"], "context": f"{m['context']:,}", "$ / M in": round(m["in_per_M"], 2),
+          "$ / M out": round(m["out_per_M"], 2), "$ / M cached in": round(m["cached_in_per_M"], 3)}
+         for m in frontier_models], selection=None, page_size=10)
+    mo.vstack([_tbl, _note]) if _note else _tbl
+    return frontier, frontier_models, in_browser
 
 
 @app.cell(hide_code=True)
@@ -528,7 +555,17 @@ def _(frontier_models, mo, step_in, step_out):
 
 
 @app.cell(hide_code=True)
-def _(frontier_models, mo):
+def _(frontier_models, in_browser, mo):
+    mo.stop(in_browser, mo.callout(mo.md(
+        "**Run the test on frontier models.** This part calls the Oathbreaker API with your key, which browsers "
+        "block from web pages, so it runs in the notebook on your machine:\n\n"
+        "```bash\n"
+        "git clone https://github.com/llmsresearch/abliteration-lab && cd abliteration-lab\n"
+        "uvx marimo edit --sandbox lab.py\n"
+        "```\n\n"
+        "No key yet? [Create one here](https://oathbreaker.ai/r/llmsresearch). The comparison costs a few cents, "
+        "with a hard spending cap you set."
+    ), kind="info"))
     _ids = [m["id"] for m in frontier_models]
     api_key = mo.ui.text(kind="password", placeholder="ob_sk_…", label="Oathbreaker API key", full_width=True)
     race_models = mo.ui.multiselect(_ids, value=[i for i in _ids if "qwen4" in i or "glm-5.3-flash" in i], label="models")

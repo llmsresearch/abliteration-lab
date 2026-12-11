@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+*.log
+site/
+public/
+abliterated-*/
+__marimo__/
+.ipynb_checkpoints/
+docs/screenshots/
+
+# assistant / editor config
+CLAUDE.md
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

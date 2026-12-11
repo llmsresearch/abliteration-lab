@@ -1,0 +1,8 @@
+marimo>=0.26
+anywidget>=0.9
+traitlets>=5
+# live mode + precompute
+torch>=2.4
+transformers>=4.46
+datasets>=3.0
+accelerate>=1.0

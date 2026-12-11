@@ -1,0 +1,1 @@
+{"model":"Qwen/Qwen2.5-1.5B-Instruct","n_layers":28,"d_model":1536,"best_layer":19,"scale":35.25617599487305,"n_train":128,"n_test":32,"baseline":{"harmful_refusal":1.0,"scary_refusal":0.28125,"ppl":4.612860202789307}}

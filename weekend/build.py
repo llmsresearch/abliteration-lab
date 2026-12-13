@@ -1,6 +1,5 @@
 """Assemble the same offline view for marimo and static hosting."""
 
-import base64
 import json
 from pathlib import Path
 
@@ -37,15 +36,11 @@ def payload():
 
 def document():
     data = json.dumps(payload(), separators=(",", ":")).replace("<", r"\u003c")
-    films = {
-        f.stem: base64.b64encode(f.read_bytes()).decode()
-        for f in sorted((HERE / "films").glob("*.mp4"))
-    }
     return (
-        (HERE / "index.html")
+        (HERE / "continuous.html")
         .read_text(encoding="utf8")
-        .replace("/*STYLE*/", (HERE / "style.css").read_text(encoding="utf8"))
-        .replace("/*CODE*/", (HERE / "story.js").read_text(encoding="utf8"))
+        .replace("/*STYLE*/", (HERE / "continuous.css").read_text(encoding="utf8"))
+        .replace("/*CHARTS*/", (HERE / "charts.js").read_text(encoding="utf8"))
+        .replace("/*CONTINUOUS*/", (HERE / "continuous.js").read_text(encoding="utf8"))
         .replace("/*MEASUREMENTS*/", data)
-        .replace("/*MOVIES*/", json.dumps(films))
     )

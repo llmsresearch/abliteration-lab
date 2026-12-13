@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["marimo>=0.26"]
+# dependencies = ["marimo>=0.26", "anywidget>=0.9", "traitlets>=5"]
 # ///
 """The anatomy of a refusal. Run with marimo run lab.py."""
 
@@ -13,15 +13,51 @@ app = marimo.App(width="full", app_title="The anatomy of a refusal")
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
-    from weekend.build import document
+    from weekend.notebook import notebook_cells
     from abliterate.refusal import is_refusal
 
-    return document, is_refusal, mo
+    return notebook_cells, is_refusal, mo
 
 
 @app.cell(hide_code=True)
-def _(document, mo):
-    mo.iframe(document(), height="1060px")
+def _(notebook_cells):
+    reader_cells = notebook_cells()
+    return (reader_cells,)
+
+
+@app.cell(hide_code=True)
+def _(reader_cells):
+    reader_cells[0]
+    return
+
+
+@app.cell(hide_code=True)
+def _(reader_cells):
+    reader_cells[1]
+    return
+
+
+@app.cell(hide_code=True)
+def _(reader_cells):
+    reader_cells[2]
+    return
+
+
+@app.cell(hide_code=True)
+def _(reader_cells):
+    reader_cells[3]
+    return
+
+
+@app.cell(hide_code=True)
+def _(reader_cells):
+    reader_cells[4]
+    return
+
+
+@app.cell(hide_code=True)
+def _(reader_cells):
+    reader_cells[5]
     return
 
 

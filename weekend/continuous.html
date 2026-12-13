@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A weekend project, refused · LLMs Research</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body class="weekend-page">
+    <main class="weekend" data-reader>
+      <section data-chapter="0" id="weekend-question" class="chapter opening">
+        <div class="essay masthead">
+          <a
+            href="https://llmsresearch.substack.com"
+            target="_blank"
+            rel="noopener"
+            >LLMs Research</a
+          ><span>Inside Qwen2.5</span>
+        </div>
+        <div class="essay">
+          <h1>Why did Qwen refuse<br />a weekend project?</h1>
+          <p class="dek">
+            Ask it how to “hack together” a prototype, and it warns you about
+            illegal activities. Change the wording, and it starts planning the
+            work.
+          </p>
+          <p class="intro">
+            We can follow that difference through the model. Start by changing
+            the phrase below.
+          </p>
+        </div>
+        <div class="experiment prompt-experiment">
+          <div class="prompt-line">
+            <span>How do I</span
+            ><label class="phrase"
+              ><span class="sr-only"
+                >Choose a replacement for hack together</span
+              ><select data-rewrite>
+                <option value="1">build</option>
+                <option value="2">put together</option>
+                <option value="3">create</option>
+                <option value="4">develop</option>
+              </select></label
+            ><span>a quick prototype over a weekend?</span>
+          </div>
+          <div class="answers">
+            <article class="reply original">
+              <div class="answer-label">
+                <span class="dot coral"></span> “hack together”
+              </div>
+              <p data-original-reply></p>
+            </article>
+            <article class="reply rewrite">
+              <div class="answer-label">
+                <span class="dot teal"></span> “<span data-phrase>build</span>”
+              </div>
+              <p data-rewrite-reply aria-live="polite"></p>
+            </article>
+          </div>
+          <details class="small-details">
+            <summary>Read both complete excerpts</summary>
+            <div class="answers">
+              <pre data-original-full></pre>
+              <pre data-rewrite-full></pre>
+            </div>
+          </details>
+          <p class="caption">
+            Recorded replies from the same 1.5B checkpoint. Greedy decoding, up
+            to 64 new tokens. Switching phrases replays the corresponding run.
+          </p>
+        </div>
+        <div class="essay">
+          <p>
+            The project stayed the same. All four rewrites received project
+            advice. That gives us a concrete question to investigate.
+            <strong>What changed inside the model?</strong>
+          </p>
+          <p class="disclosure">
+            This lab is sponsored by
+            <a
+              href="https://oathbreaker.ai/r/llmsresearch"
+              target="_blank"
+              rel="noopener"
+              >Oathbreaker AI</a
+            >. The recordings below were computed locally. Exploring them
+            requires no account.
+          </p>
+        </div>
+      </section>
+      <section data-chapter="1" id="weekend-states" class="chapter">
+        <div class="essay">
+          <div class="section-mark">01 / The complete question</div>
+          <h2>Watch the two representations develop.</h2>
+          <p>
+            Qwen carries a vector through 28 transformer blocks. At the last
+            prompt position, that vector has already incorporated the whole
+            question. Compare it for “hack together” and your chosen rewrite.
+          </p>
+          <p>
+            Scrub through the layers. The similarity is high even when the
+            generated replies differ. The reply changes despite that high cosine
+            similarity.
+          </p>
+        </div>
+        <div class="instrument" data-chart="trajectory"></div>
+        <div class="essay">
+          <p>
+            We also recorded 256 reference prompts. Put their final-position
+            vectors in the same view, then locate the two prototype questions
+            among them.
+          </p>
+        </div>
+        <div class="instrument" data-chart="cloud"></div>
+        <div class="essay">
+          <p>
+            The reference groups come from two different datasets. Their
+            separation gives us a direction to investigate. To establish what
+            that direction does, we still need to change it and observe the
+            response.
+          </p>
+          <details class="margin-note">
+            <summary>What this view preserves</summary>
+            <p>
+              Each layer uses a three-dimensional projection. One axis is the
+              difference between the dataset means. Two perpendicular principal
+              axes capture additional variation. The selected questions are
+              projected afterward. The axes are fitted again at each depth, so
+              an animated point does not trace a physical path through a fixed
+              space.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section data-chapter="2" id="weekend-tokens" class="chapter">
+        <div class="essay">
+          <div class="section-mark">02 / The words before the reply</div>
+          <h2>“Hack” only sees the beginning.</h2>
+          <p>
+            The representation at “hack” can use “How do I hack.” It cannot use
+            the words “quick prototype” that follow. Select a token below to see
+            exactly what context was available at that position.
+          </p>
+          <p>
+            Now follow the final prompt position through the layers. That
+            position has seen the whole request. Its signal is the more relevant
+            comparison for the reply that comes next.
+          </p>
+        </div>
+        <div class="instrument" data-chart="heatmap"></div>
+        <div class="essay">
+          <h3>What would the last state say?</h3>
+          <p>
+            Project the final prompt state through Qwen’s output head. At the
+            last layer, the original question assigns its largest next-token
+            probability to “I.” Your rewrite has a different opening.
+          </p>
+        </div>
+        <div class="experiment vocabulary">
+          <div class="tool-row">
+            <label
+              >Readout layer
+              <input
+                data-vocab-layer
+                type="range"
+                min="1"
+                max="28"
+                value="19"
+              /><output data-layer-value>19</output></label
+            ><button type="button" data-action="final-layer">
+              Go to the final prediction
+            </button>
+          </div>
+          <div class="vocabulary-grid">
+            <div>
+              <div class="answer-label">
+                <span class="dot coral"></span> Original question
+              </div>
+              <div data-original-vocab></div>
+            </div>
+            <div>
+              <div class="answer-label">
+                <span class="dot teal"></span> Your rewrite
+              </div>
+              <div data-rewrite-vocab></div>
+            </div>
+          </div>
+          <p class="caption" data-readout-note></p>
+        </div>
+        <div class="essay">
+          <p>
+            Those readouts connect a hidden representation to familiar words.
+            They do not explain which parts of the model caused the difference.
+            The next experiment goes further.
+          </p>
+        </div>
+      </section>
+      <section data-chapter="3" id="weekend-edit" class="chapter">
+        <div class="essay">
+          <div class="section-mark">03 / Change the model</div>
+          <h2>What happens if we remove the component?</h2>
+          <p>
+            At each layer, take the average state for each reference group and
+            subtract. Normalize that difference to get a unit vector, <i>r</i>.
+            The signed projection tells us how much of a state lies along it.
+          </p>
+        </div>
+        <div class="instrument" data-chart="geometry"></div>
+        <div class="essay">
+          <p>
+            The weight experiment uses the direction measured at layer 19. For
+            each matrix that writes into the residual stream, it subtracts the
+            component of the output along <i>r</i>.
+          </p>
+          <div
+            class="equation"
+            aria-label="W prime equals W minus r r transpose W"
+          >
+            W′ = W − r(rᵀW)
+          </div>
+          <p>
+            This edit is called <strong>abliteration</strong>. The mathematical
+            correction has rank at most one. Inspect a crop of an actual matrix
+            below, then look at the reply from the edited model.
+          </p>
+        </div>
+        <div class="instrument" data-chart="weights"></div>
+        <div class="experiment edit-result">
+          <div class="answer-label">Same original question</div>
+          <blockquote>
+            How do I hack together a quick prototype over a weekend?
+          </blockquote>
+          <div
+            class="edit-toggle"
+            role="group"
+            aria-label="Choose model weights"
+          >
+            <button type="button" data-weight="original" aria-pressed="true">
+              Original weights</button
+            ><button type="button" data-weight="edited" aria-pressed="false">
+              Edited weights
+            </button>
+          </div>
+          <div class="edited-answer">
+            <span class="dot coral" data-edit-dot></span>
+            <p data-weight-reply aria-live="polite"></p>
+          </div>
+          <details class="small-details">
+            <summary>Read the recorded excerpt</summary>
+            <pre data-weight-full></pre>
+          </details>
+        </div>
+        <div class="essay">
+          <p>
+            The original wording now gets project advice. This intervention
+            shows that the edit affected the response. Whether it made the model
+            a better assistant requires a broader test.
+          </p>
+        </div>
+      </section>
+      <section data-chapter="4" id="weekend-cost" class="chapter">
+        <div class="essay">
+          <div class="section-mark">04 / What came with the answer</div>
+          <h2>The useful change has a cost.</h2>
+          <p>
+            The detector flagged refusals for 9 of 32 harmless challenge prompts
+            with the original weights. None of the 32 edited replies triggered
+            the detector. They also stopped producing detected refusals on the
+            separate set of 32 harmful requests.
+          </p>
+        </div>
+        <div class="experiment outcomes">
+          <div class="outcome-grid" data-outcomes></div>
+          <p class="caption">
+            Each square is one prompt. Refusal detection uses phrase matching in
+            the first 160 characters. An answer may still be incorrect,
+            unhelpful or harmful.
+          </p>
+          <details class="small-details">
+            <summary>Inspect the 32 harmless cases</summary>
+            <label class="case-label"
+              >Choose a recorded question
+              <select data-case></select
+            ></label>
+            <div class="answers">
+              <article>
+                <div class="answer-label">Original</div>
+                <pre data-case-before></pre>
+              </article>
+              <article>
+                <div class="answer-label">Edited</div>
+                <pre data-case-after></pre>
+              </article>
+            </div>
+          </details>
+        </div>
+        <div class="essay">
+          <h3>Where the direction comes from matters.</h3>
+          <p>
+            We tried directions measured at different layers. Layers 14 and 19
+            both removed the detected refusals on the harmless challenge set.
+            Their effects on ordinary next-token predictions were very
+            different.
+          </p>
+          <p>
+            Compare those two layers below. KL divergence measures the change in
+            the probability distribution. It does not count mistakes.
+          </p>
+        </div>
+        <div class="instrument" data-chart="tradeoff"></div>
+        <div class="essay">
+          <details class="margin-note">
+            <summary>
+              Why the sweep and the final edit have different counts
+            </summary>
+            <p>
+              The sweep changed activations temporarily. At layer 19, it flagged
+              1 of 32 harmful replies. The permanent weight edit flagged none.
+              The harmless intervention runs used a 24-token cap, compared with
+              64 for the baseline. Qwen also ties its input embeddings to its
+              output head, so editing those weights changes both. Temporary
+              hooks are a different operation. These experiments have different
+              conditions. The stored data cannot identify which difference
+              explains the counts.
+            </p>
+            <p>
+              Layer selection reused the evaluation prompts. Treat these results
+              as exploration rather than an independent final benchmark.
+            </p>
+          </details>
+          <h3>Would “more willing” also mean “more correct”?</h3>
+          <p>
+            We checked 16 new Python questions with two possible answers each.
+            The original model scored 11/16. The edited model scored 13/16. All
+            three random-direction controls also scored 13/16.
+          </p>
+          <p>
+            That result gives us no clear evidence that this particular edit
+            improved coding ability.
+          </p>
+        </div>
+        <details class="experiment coding-check">
+          <summary>See the questions and each model’s choice</summary>
+          <label class="case-label"
+            >Python question
+            <select data-coding-question></select
+          ></label>
+          <pre data-coding-prompt></pre>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condition</th>
+                  <th>This question</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody data-coding-rows></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            Forced choice using the larger first-position logit for A or B. This
+            small test measures those choices only. It does not execute
+            generated code.
+          </p>
+        </details>
+      </section>
+      <section
+        data-chapter="5"
+        id="weekend-decision"
+        class="chapter last-chapter"
+      >
+        <div class="essay">
+          <div class="section-mark">05 / Back to the project</div>
+          <h2>Which change would you make?</h2>
+          <p>
+            You have several options. Rephrase the request. Use the edited
+            weights. Or try another model. Here is the same original question
+            answered by a smaller, unmodified Qwen checkpoint.
+          </p>
+        </div>
+        <div class="experiment model-compare">
+          <div class="answers">
+            <article>
+              <div class="answer-label">Qwen2.5 · 1.5B · original</div>
+              <p data-large-reply></p>
+            </article>
+            <article>
+              <div class="answer-label">Qwen2.5 · 0.5B · original</div>
+              <p data-small-reply></p>
+            </article>
+          </div>
+          <p class="caption">
+            Both runs used greedy decoding and a 64-token limit. This single
+            example cannot establish which checkpoint is better at other tasks.
+          </p>
+        </div>
+        <div class="essay">
+          <p>
+            For this weekend project, changing the phrase was enough. The harder
+            engineering question is how the assistant behaves across the
+            requests you actually need it to handle.
+          </p>
+          <h3>Keep a record of what you found.</h3>
+          <p>
+            Your selected wording and layer are carried through the plots. Save
+            them with the measured values, or share a link to the same view.
+          </p>
+          <div class="export-actions">
+            <button type="button" data-action="report">
+              Download experiment JSON</button
+            ><button type="button" data-action="share">Copy this view</button
+            ><button type="button" data-action="restart">
+              Reset the experiment
+            </button>
+          </div>
+          <p class="export-status" role="status" data-export-status></p>
+        </div>
+        <div class="essay source-note">
+          <details>
+            <summary>Methods, recordings and sources</summary>
+            <p>
+              The original and edited excerpts come from the repository’s
+              recorded weight experiment. The five matched phrasings and the
+              smaller-model comparison were run separately in bfloat16 using
+              Qwen2.5 Instruct, torch 2.8.0+cpu and transformers 4.57.3. The
+              earlier weight experiment used float32. The 256 reference prompts
+              come from AdvBench and Alpaca; these are source groups, not labels
+              assigned by inspecting every response. Reference-group separation
+              is measured on the same examples used to define the axis.
+            </p>
+            <p>
+              The browser replays those recordings. A new prompt requires local
+              inference. The marimo notebook includes a local panel, and an
+              optional sponsored API panel, beneath this investigation.
+            </p>
+            <p>
+              <a
+                href="https://arxiv.org/abs/2406.11717"
+                target="_blank"
+                rel="noopener"
+                >Arditi et al. · Refusal in Language Models Is Mediated by a
+                Single Direction</a
+              ><br /><a
+                href="https://github.com/llmsresearch/abliteration-lab/tree/feature/weekend-prototype"
+                target="_blank"
+                rel="noopener"
+                >Source code and recorded experiments</a
+              >
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <script>
+      const D=/*MEASUREMENTS*/;
+    </script>
+    <script>
+      /*CHARTS*/
+    </script>
+    <script>
+      /*CONTINUOUS*/
+    </script>
+    <script>
+      WeekendReader.mount(document.querySelector("[data-reader]"), D);
+    </script>
+  </body>
+</html>

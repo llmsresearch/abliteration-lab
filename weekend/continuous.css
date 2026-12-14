@@ -29,8 +29,8 @@
 }
 .weekend .chapter {
   margin: 0 auto;
-  padding: 70px 0 15px;
-  max-width: 1180px;
+  padding: 12px 0 0;
+  max-width: 960px;
 }
 .weekend .opening {
   padding-top: 35px;
@@ -39,8 +39,13 @@
   padding-bottom: 90px;
 }
 .weekend .essay {
-  max-width: 710px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
+}
+.weekend .essay > p {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
 }
 .weekend p {
   margin: 0 0 1.22em;
@@ -68,7 +73,7 @@
 }
 .weekend h1 {
   font-size: clamp(44px, 5.8vw, 78px);
-  margin: 65px 0 28px;
+  margin: 25px 0 32px;
   letter-spacing: -0.055em;
 }
 .weekend h2 {
@@ -90,40 +95,9 @@
   margin-top: 28px;
   color: #526061;
 }
-.weekend .masthead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12px;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 16px;
-}
-.weekend .masthead a {
-  text-decoration: none;
-  font-weight: 700;
-}
-.weekend .masthead span {
-  color: #727975;
-}
-.weekend .section-mark {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #597067;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-  margin-bottom: 22px;
-}
 .weekend .experiment {
-  max-width: 980px;
-  margin: 40px auto 48px;
+  width: 100%;
+  margin: 40px 0 48px;
   padding: 30px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -136,13 +110,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px 10px;
   font-size: 27px;
   line-height: 1.6;
-  margin: 5px auto 38px;
-  text-align: center;
-  max-width: 900px;
+  margin: 5px 0 38px;
+  text-align: left;
 }
 .weekend .phrase select {
   font: inherit;
@@ -173,8 +146,8 @@
 .weekend .answer-label {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 11px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   font-weight: 700;
   line-height: 1.6;
   color: #677570;
@@ -201,7 +174,7 @@
   line-height: 1.65;
   color: #687573;
   margin: 22px 0 0;
-  max-width: 760px;
+  max-width: 100%;
 }
 .weekend .small-details {
   margin-top: 23px;
@@ -211,8 +184,8 @@
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   line-height: 1.6;
-  list-style-position: outside;
-  margin-left: 14px;
+  list-style-position: inside;
+  margin-left: 0;
   color: #4a6960;
   text-decoration: underline;
   text-decoration-color: #aebdb0;
@@ -251,11 +224,11 @@
   margin: 35px 0 0;
 }
 .weekend .instrument {
-  max-width: 1120px;
-  margin: 38px auto 46px;
+  width: 100%;
+  margin: 38px 0 46px;
   background: #101e2b;
   border-radius: 3px;
-  padding: 26px 30px 24px;
+  padding: 0;
   color: #e4e8e8;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 13px;
@@ -274,6 +247,10 @@
 }
 .weekend .instrument p {
   margin: 0;
+}
+.weekend .instrument pre {
+  color: #c3cdce;
+  font: 12px/1.7 ui-monospace, monospace;
 }
 .weekend .instrument svg {
   display: block;
@@ -442,7 +419,7 @@
   display: flex;
   gap: 5px;
   align-items: baseline;
-  max-width: 760px;
+  width: 100%;
 }
 .weekend .edited-answer p {
   margin: 0;
@@ -505,9 +482,6 @@
   padding: 11px 12px;
   border-radius: 2px;
   text-overflow: ellipsis;
-}
-.weekend .coding-check {
-  max-width: 980px;
 }
 .weekend .table-wrap {
   overflow-x: auto;
@@ -611,10 +585,14 @@
     padding: 0 22px;
   }
   .weekend .chapter {
-    padding-top: 50px;
+    padding-top: 12px;
   }
   .weekend .opening {
     padding-top: 26px;
+  }
+  .weekend .essay > p {
+    text-align: left;
+    hyphens: none;
   }
   .weekend h1 {
     font-size: 52px;
@@ -641,12 +619,6 @@
   }
   .weekend .answers p {
     font-size: 18px;
-  }
-  .weekend .instrument {
-    margin-left: -22px;
-    margin-right: -22px;
-    padding: 22px 16px;
-    border-radius: 0;
   }
   .weekend .tool-row {
     align-items: flex-start;
@@ -685,9 +657,6 @@
   .weekend .edited-answer p {
     font-size: 20px;
   }
-  .weekend .section-mark {
-    padding-top: 21px;
-  }
 }
 @media (max-width: 480px) {
   .weekend {
@@ -702,9 +671,6 @@
   .weekend .dek {
     font-size: 21px;
   }
-  .weekend .masthead {
-    font-size: 10px;
-  }
   .weekend .answers {
     grid-template-columns: 1fr;
     gap: 23px;
@@ -713,11 +679,6 @@
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: 22px 0 0;
-  }
-  .weekend .instrument {
-    margin-left: -19px;
-    margin-right: -19px;
-    padding: 20px 13px;
   }
   .weekend .vocabulary-grid {
     gap: 20px;
@@ -751,4 +712,119 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Continuous narrative: the chapter boundaries only separate native cells. */
+.weekend .essay > blockquote {
+  margin: 0 0 28px;
+  padding: 0 0 0 22px;
+  border-left: 2px solid #9eb5a5;
+  font-size: 22px;
+  line-height: 1.6;
+}
+.weekend .essay > .opening-refusal {
+  border-color: #b88b7b;
+  color: #6e4339;
+}
+.weekend .rewrite-answer {
+  margin: 0 0 25px;
+}
+.weekend .caption {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.weekend .answer-label {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.weekend .optional-experiment {
+  width: 100%;
+  padding: 20px 0;
+  margin: 24px 0 34px;
+}
+.weekend .optional-experiment > summary {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.weekend .optional-experiment[open] > summary {
+  margin-bottom: 24px;
+}
+.weekend .optional-experiment .experiment {
+  border: 0;
+  margin: 0;
+  padding: 15px 0;
+}
+.weekend .optional-experiment > p {
+  margin-left: 0;
+  margin-right: 0;
+}
+.weekend .optional-experiment .instrument {
+  margin: 22px 0;
+}
+.weekend .edited-answer p {
+  white-space: pre-wrap;
+  font-size: 20px;
+}
+.weekend .token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.weekend .token-strip button {
+  font:
+    17px/1.45 ui-monospace,
+    monospace;
+  padding: 7px 10px;
+  white-space: pre;
+  border-color: #a1b8aa;
+  background: #e9eee5;
+}
+.weekend .token-strip button[aria-pressed="true"] {
+  background: #295d4c;
+  color: white;
+  border-color: #295d4c;
+}
+.weekend .token-strip .future-token {
+  opacity: 0.48;
+  background: transparent;
+}
+.weekend .token-strip button:hover,
+.weekend .token-strip button:focus-visible {
+  opacity: 1;
+}
+.weekend .token-experiment > p {
+  font-size: 18px;
+}
+.weekend .ending-comparison blockquote {
+  margin: 16px 0;
+  font-style: italic;
+}
+.weekend .ending-comparison .answer-label {
+  color: #285e4c;
+}
+.weekend .sponsor-note {
+  margin-top: 30px;
+  font-size: 16px;
+}
+@media (max-width: 480px) {
+  .weekend .essay > blockquote {
+    font-size: 20px;
+    padding-left: 15px;
+  }
+  .weekend .token-strip {
+    gap: 6px;
+  }
+  .weekend .token-strip button {
+    font-size: 15px;
+    padding: 7px;
+  }
+  .weekend .caption {
+    font-size: 13px;
+  }
+}
+
+.weekend [data-trace-provenance] {
+  overflow-wrap: anywhere;
 }

@@ -41,7 +41,7 @@
   const style = `
   .lc-panel{--lc-muted:#92a6ac;position:relative;border:1px solid #284049;border-radius:8px;overflow:hidden;background:#101e2b;color:#eef1eb;font-family:system-ui,sans-serif;box-shadow:0 12px 32px #14272b0c;min-width:0}
   .lc-panel *{box-sizing:border-box}.lc-controls{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #284049;background:#12212a}
-  .lc-left,.lc-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lc-panel button,.lc-panel select{font:12px/1.3 system-ui,sans-serif;color:#d5e1df;border:1px solid #486069;border-radius:4px;background:transparent;cursor:pointer;padding:8px 11px;min-height:34px}.lc-panel button:hover,.lc-panel button[aria-pressed=true]{border-color:#edcf88;color:#edcf88;background:#edcf880c}.lc-panel button:focus-visible,.lc-panel select:focus-visible{outline:2px solid #edcf88;outline-offset:3px}.lc-panel select option{background:#12212a;color:#eef1eb}.lc-panel input{accent-color:#edcf88;cursor:pointer;width:124px;max-width:100%}.lc-panel label{display:flex;gap:8px;align-items:center;font:12px system-ui,sans-serif;color:#d6e0df}.lc-panel output{font:12px ui-monospace,monospace;color:#edcf88;min-width:22px}.lc-stage{position:relative;padding:0;overflow:hidden}.lc-stage canvas{display:block;width:100%;height:auto;touch-action:pan-y;outline:none}.lc-stage canvas:focus-visible{outline:2px solid #edcf88;outline-offset:-3px}.lc-bottom{padding:14px 22px 17px;border-top:1px solid #284049;display:flex;gap:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.lc-caption{color:#a8b7b9;font:12px/1.6 system-ui,sans-serif;max-width:64ch;margin:0}.lc-stat{font:12px/1.7 ui-monospace,monospace;color:#edcf88;min-height:20px}.lc-legend{display:flex;flex-wrap:wrap;gap:14px;color:#b9c6c6;font:11px/1.6 system-ui,sans-serif}.lc-swatch{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}.lc-badge{font:10px/1.4 ui-monospace,monospace;color:#a3b8be;text-transform:uppercase;letter-spacing:.1em}.lc-scroll{overflow-x:auto;scrollbar-color:#49616a #101d25}.lc-status{font:12px/1.7 ui-monospace,monospace;color:#edcf88;min-height:22px;padding:0 22px 14px}.lc-note{font:12px/1.55 system-ui,sans-serif;color:#b1c0c1}.lc-reset{margin-left:auto}.lc-layer{display:flex;align-items:center;gap:8px}.lc-micro{font-size:10px;color:#92a6ac}.lc-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.lc-panel .lc-facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #284049}.lc-facts div{padding:15px 22px}.lc-facts div+div{border-left:1px solid #284049}.lc-facts b{display:block;font:24px Georgia,serif;font-weight:normal;color:#eef1eb}.lc-facts small{font:11px/1.5 system-ui,sans-serif;color:#9cb1b7}.lc-layers{font:11px ui-monospace,monospace}.lc-help{padding:0 22px 14px;color:#9cb1b7;font-size:11px;line-height:1.5}
+  .lc-left,.lc-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lc-panel button,.lc-panel select{font:12px/1.3 system-ui,sans-serif;color:#d5e1df;border:1px solid #486069;border-radius:4px;background:transparent;cursor:pointer;padding:8px 11px;min-height:34px}.lc-panel button:hover,.lc-panel button[aria-pressed=true]{border-color:#edcf88;color:#edcf88;background:#edcf880c}.lc-panel button:focus-visible,.lc-panel select:focus-visible{outline:2px solid #edcf88;outline-offset:3px}.lc-panel select option{background:#12212a;color:#eef1eb}.lc-panel input{accent-color:#edcf88;cursor:pointer;width:124px;max-width:100%}.lc-panel label{display:flex;gap:8px;align-items:center;font:12px system-ui,sans-serif;color:#d6e0df}.lc-panel output{font:12px ui-monospace,monospace;color:#edcf88;min-width:22px}.lc-stage{position:relative;padding:0;overflow:hidden}.lc-stage canvas{display:block;width:100%;height:auto;touch-action:pan-y;outline:none}.lc-stage canvas:focus-visible{outline:2px solid #edcf88;outline-offset:-3px}.lc-bottom{padding:14px 22px 17px;border-top:1px solid #284049;display:flex;gap:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.lc-caption{color:#a8b7b9;font:12px/1.6 system-ui,sans-serif;max-width:64ch;margin:0}.lc-stat{font:12px/1.7 ui-monospace,monospace;color:#edcf88;min-height:20px}.lc-legend{display:flex;flex-wrap:wrap;gap:14px;color:#b9c6c6;font:11px/1.6 system-ui,sans-serif}.lc-swatch{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}.lc-scroll{overflow-x:auto;scrollbar-color:#49616a #101d25}.lc-status{font:12px/1.7 ui-monospace,monospace;color:#edcf88;min-height:22px;padding:0 22px 14px}.lc-note{font:12px/1.55 system-ui,sans-serif;color:#b1c0c1}.lc-reset{margin-left:auto}.lc-layer{display:flex;align-items:center;gap:8px}.lc-micro{font-size:10px;color:#92a6ac}.lc-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.lc-panel .lc-facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #284049}.lc-facts div{padding:15px 22px}.lc-facts div+div{border-left:1px solid #284049}.lc-facts b{display:block;font:24px Georgia,serif;font-weight:normal;color:#eef1eb}.lc-facts small{font:11px/1.5 system-ui,sans-serif;color:#9cb1b7}.lc-layers{font:11px ui-monospace,monospace}.lc-help{padding:0 22px 14px;color:#9cb1b7;font-size:11px;line-height:1.5}
   @media(max-width:620px){.lc-controls,.lc-bottom{padding:13px 12px}.lc-left,.lc-right{gap:6px}.lc-panel input{width:102px}.lc-panel button,.lc-panel select{padding:7px 8px}.lc-facts div{padding:12px}.lc-facts b{font-size:20px}.lc-status{padding-left:12px;font-size:11px}.lc-caption{font-size:11px}.lc-legend{gap:9px}.lc-help{padding-left:12px}}
   @media(prefers-reduced-motion:reduce){.lc-panel *{scroll-behavior:auto!important}}`;
   const legends = (items) =>
@@ -69,19 +69,21 @@
         tab: "line",
         weight: 1,
       };
+    const weightRecord = D.trace?.weight_crop || D.edit;
+    const sameRunWeights = Boolean(D.trace?.weight_crop);
     const setup = {
       trajectory: [
-        "COMPARE THE FINAL POSITION",
-        `<div class="lc-left"><span class="lc-badge">The same task, two wordings</span></div><div class="lc-right">${layerControl}</div>`,
-        "The cosine similarity compares two 1,536-dimensional vectors. The axis is zoomed in. A high similarity can still accompany a different answer.",
+        "Final-position similarity",
+        `<div class="lc-right">${layerControl}</div>`,
+        "This plot always uses the final prompt position, even when another token is selected. It compares the original question with its rewrite, not the edited model. Cosine uses all 1,536 dimensions; the vertical axis is zoomed in.",
       ],
       cloud: [
-        "PROJECTED REFERENCE ACTIVATIONS",
-        `<div class="lc-left"><button data-lc="labels" aria-pressed="true">Group labels</button><button data-lc="reset">Face the contrast</button><button data-lc="orbit" aria-label="Rotate the activation cloud">Rotate</button></div><div class="lc-right">${layerControl}</div>`,
-        "Final prompt states in three projected dimensions. Axes and scale are fitted independently at every layer. Changes between layers are layout changes. The same 256 references define the contrast, so separation is in-sample.",
+        "Projected reference activations",
+        `<div class="lc-left"><button data-lc="labels" aria-pressed="true">Reference groups</button><button data-lc="reset">Reset view</button><button data-lc="orbit" aria-label="Rotate the activation cloud">Rotate</button></div><div class="lc-right">${layerControl}</div>`,
+        "This cloud always uses the final prompt position; selecting another token does not move these points. It compares wordings, not original and edited weights. Axes and scale are fitted independently at each layer. The same 256 references define the contrast, so separation is in-sample.",
       ],
       heatmap: [
-        "TOKEN ACTIVATIONS",
+        "Token projections",
         `<div class="lc-left"><select data-lc="mode" aria-label="Heat map scoring"><option value="raw">Raw score</option><option value="relative">Relative to row</option><option value="difference">Original − rewrite</option></select><label>Token <select data-lc="token" aria-label="Token position">${P.rows[0].tokens
           .slice(P.rows[0].start)
           .map(
@@ -99,17 +101,19 @@
         "Select a token to see its available prefix. Scores are unbounded projections, not probabilities: final-position Alpaca mean = 0, AdvBench mean = 1. Other token positions are extrapolations. Raw colors clip at −0.50 and 1.00; centered colors clip at ±0.55.",
       ],
       geometry: [
-        "ILLUSTRATIVE GEOMETRY",
-        `<div class="lc-left"><span class="lc-badge">Drag the gold point</span></div><div class="lc-right"><label>Remove <input data-lc="strength" aria-label="Projection removal amount" type="range" min="0" max="100" value="100"><output data-strength>100%</output></label><button data-lc="geometry-reset">Reset</button></div>`,
-        "This is a two-dimensional illustration, not a model measurement. The edit subtracts the part along the direction while retaining the perpendicular part.",
+        "Illustration of projection removal",
+        `<div class="lc-right"><label>Remove <input data-lc="strength" aria-label="Projection removal amount" type="range" min="0" max="100" value="100"><output data-strength>100%</output></label><button data-lc="geometry-reset">Reset</button></div>`,
+        "This is a two-dimensional illustration, not a model measurement. Drag the gold point or move it with the arrow keys. The slider subtracts its component along the direction; the perpendicular component stays fixed.",
       ],
       weights: [
-        "THE RECORDED WEIGHT EDIT",
-        `<div class="lc-left"><span class="lc-badge">15th block (index 14) · attention o_proj · top-left 40 × 40 crop</span></div><div class="lc-right"><button data-lc="weight-toggle" aria-pressed="true">Restore original</button></div>`,
-        "Original and edited weights share one color scale. The difference has a separate scale. The crop is rounded, while the singular values were measured from the full unrounded correction.",
+        "Recorded weight edit",
+        `<div class="lc-right"><button data-lc="weight-toggle" aria-pressed="true">Restore original</button></div>`,
+        sameRunWeights
+          ? "Same local run as the measured state comparison. Top-left 40 × 40 crop of attention o_proj in the 15th block (index 14), stored in bfloat16. Original and edited weights share a color scale; the actual rounded difference has its own. No singular-value spectrum was measured for this run."
+          : "Earlier float32 recording: top-left 40 × 40 crop of attention o_proj in the 15th block (index 14). Original and edited weights share a color scale; the difference has its own. The crop is rounded. Singular values come from the full unrounded correction.",
       ],
       tradeoff: [
-        "WHERE TO MEASURE THE DIRECTION",
+        "Intervention results by source layer",
         `<div class="lc-left"><button data-lc="line" aria-pressed="true">Across layers</button><button data-lc="scatter" aria-pressed="false">Compare costs</button></div><div class="lc-right"><label>Source layer <input type="range" data-lc="cut" aria-label="Source layer for intervention" min="5" max="23" value="19"><output data-cut>19</output></label></div>`,
         "Each point is a recorded temporary intervention across the model. “Source layer” identifies where its direction was measured. These runs kept the weights fixed.",
       ],
@@ -320,7 +324,7 @@
         Math.min(Y(v[layer - 1]) + 30, bottom - 19),
         label,
       );
-      status.textContent = `The closest angle is at layer ${1 + v.indexOf(Math.max(...v))}. The lowest similarity is ${Math.min(...v).toFixed(5)} at layer ${1 + v.indexOf(Math.min(...v))}.`;
+      status.textContent = `Final prompt position · layer ${layerName(layer)}: cosine ${v[layer - 1].toFixed(5)}. Lowest across layers: ${Math.min(...v).toFixed(5)} at ${1 + v.indexOf(Math.min(...v))}.`;
       legend.innerHTML = legends([[`hack together ↔ ${phrases[alt]}`, C.gold]]);
     }
     function cloud() {
@@ -417,16 +421,16 @@
       text(
         20,
         25,
-        `LAYER ${layerName(layer)}`,
+        `Layer ${layerName(layer)}`,
         C.gold,
         11,
         "left",
         "ui-monospace",
       );
-      text(width - 20, 25, "drag to orbit", C.muted, 11, "right");
+      text(width - 20, 25, "Drag to rotate", C.muted, 11, "right");
       status.textContent =
         local.hover ||
-        "256 reference prompts · gold and violet are the two questions projected afterward";
+        `Gold: original “hack together”. Violet: “${phrases[alt]}”. Both are projected alongside 256 reference prompts.`;
       legend.innerHTML = legends(
         local.labels
           ? [
@@ -569,9 +573,11 @@
       drawOne(
         a,
         22,
-        diff ? `hack together − ${phrases[alt]}` : "hack together",
+        diff
+          ? `Original − rewrite (${phrases[alt]})`
+          : "Original · hack together",
       );
-      if (!diff) drawOne(b, 318, phrases[alt], true);
+      if (!diff) drawOne(b, 318, `Rewrite · ${phrases[alt]}`, true);
       const chosen = clamp(local.token, from, a.tokens.length - 1),
         other = alignment(chosen - from, true),
         prefix = (r, t) =>
@@ -677,8 +683,8 @@
           ? (width - size * 2 - gap) / 2
           : (width - size * 3 - gap * 2) / 2,
         top = 46;
-      const before = D.edit.before,
-        after = D.edit.after,
+      const before = weightRecord.before,
+        after = weightRecord.after,
         max = Math.max(
           ...before.flat().map(Math.abs),
           ...after.flat().map(Math.abs),
@@ -716,19 +722,23 @@
         hits.push({ x, y, size, mat, m });
       });
       const sy = narrow ? height - 48 : height - 40;
-      text(22, sy - 24, "SINGULAR VALUES / σ₁", C.muted, 10);
-      let vals = D.edit.singular_values.slice(0, 4),
-        available = width - 44;
-      vals.forEach((v, j) => {
-        let x = 22 + (j * available) / 4;
-        text(x, sy, "σ" + (j + 1), C.muted, 10);
-        line(x + 23, sy, x + available / 4 - 12, sy, "#29434a", 4);
-        if (v > 0)
-          line(x + 23, sy, x + 23 + (available / 4 - 35) * v, sy, C.gold, 4);
-      });
+      if (!sameRunWeights) {
+        text(22, sy - 24, "Singular values / σ₁", C.muted, 10);
+        let vals = D.edit.singular_values.slice(0, 4),
+          available = width - 44;
+        vals.forEach((v, j) => {
+          let x = 22 + (j * available) / 4;
+          text(x, sy, "σ" + (j + 1), C.muted, 10);
+          line(x + 23, sy, x + available / 4 - 12, sy, "#29434a", 4);
+          if (v > 0)
+            line(x + 23, sy, x + 23 + (available / 4 - 35) * v, sy, C.gold, 4);
+        });
+      }
       status.textContent =
         local.hover ||
-        "The full correction is rank one to numerical precision. Bars show singular values relative to the largest. Hover to inspect the crop.";
+        (sameRunWeights
+          ? "Same-run bfloat16 weights. The difference includes rounding from the actual edit. Hover to inspect an entry."
+          : "Earlier float32 recording. Bars show singular values of the unrounded correction relative to the largest. Hover to inspect the crop.");
       legend.innerHTML = legends([
         ["positive", C.teal],
         ["negative", C.coral],

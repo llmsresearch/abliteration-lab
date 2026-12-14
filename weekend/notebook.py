@@ -27,6 +27,8 @@ class NarrativeCell(anywidget.AnyWidget):
     _esm = (
         (HERE / "charts.js").read_text(encoding="utf8")
         + "\n"
+        + (HERE / "trace.js").read_text(encoding="utf8")
+        + "\n"
         + (HERE / "continuous.js").read_text(encoding="utf8")
         + r"""
 export function render({model, el}) {

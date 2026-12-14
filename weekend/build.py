@@ -14,6 +14,7 @@ def payload():
         return json.loads(path.read_text(encoding="utf8"))
 
     paired, small = (read(HERE / f"{key}.json") for key in ("paired", "small"))
+    trace = read(HERE / "trace.json")
     surgery, trade, heat = (
         read(DATA / f"{key}.json") for key in ("surgery", "tradeoff", "heatmap")
     )
@@ -21,6 +22,8 @@ def payload():
         item["votes"] = [is_refusal(item[k]) for k in ("before", "after")]
     assert paired["prompts"] == small["prompts"]
     assert paired["rows"] and len(paired["frames"]) == 29
+    assert trace["prompt"] == paired["prompts"][0]
+    assert trace["token_ids"] == paired["rows"][0]["ids"]
     return dict(
         control=read(HERE / "control.json"),
         pair=paired,
@@ -31,6 +34,7 @@ def payload():
         ],
         heat=heat["items"][:32],
         separation=trade["separation"],
+        trace=trace,
     )
 
 
@@ -41,6 +45,7 @@ def document():
         .read_text(encoding="utf8")
         .replace("/*STYLE*/", (HERE / "continuous.css").read_text(encoding="utf8"))
         .replace("/*CHARTS*/", (HERE / "charts.js").read_text(encoding="utf8"))
+        .replace("/*TRACE*/", (HERE / "trace.js").read_text(encoding="utf8"))
         .replace("/*CONTINUOUS*/", (HERE / "continuous.js").read_text(encoding="utf8"))
         .replace("/*MEASUREMENTS*/", data)
     )

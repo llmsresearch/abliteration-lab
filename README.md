@@ -36,9 +36,11 @@ Open `site/index.html`. The build uses only the Python standard library. Both fo
 1. **Change the phrase.** Compare four rewrites against the original refusal. Each response is a recorded 64-token excerpt.
 2. **Compare the representations.** Scrub or play the layer comparison, rotate the reference cloud, and follow the selected rewrite in both plots.
 3. **Inspect the tokens.** Switch heat map scales, inspect the context available at a token, and read the vocabulary projection at a selected layer.
-4. **Change the model.** Drag a vector and adjust projection removal in a labeled illustration. Inspect the real matrix correction and compare the original and edited model replies.
+4. **Change the model.** Inspect the same question’s measured original and edited states in one fixed two-dimensional basis. Token and layer selections stay linked to the token strip and heat map. Compare the matrix correction and the recorded replies, then step through the actual next-token decisions in each run.
 5. **Inspect the cost.** Compare refusal counts, browse all 32 harmless test cases, examine the layer sweep and inspect the 16 Python controls.
 6. **Return to the project.** Compare the smaller unmodified model, then export the selected experiment and measured values.
+
+The paired-rewrite trajectory and cloud are explicitly limited to the final prompt position. The new original-versus-edited comparison records every prompt position and follows the selected token and layer. The generation replay has its own step selector because generated prefixes differ between runs.
 
 The animated plots respond to their controls. Nothing auto-plays on page load. Keyboard controls and reduced-motion preferences are supported.
 
@@ -53,6 +55,10 @@ The animated plots respond to their controls. Nothing auto-plays on page load. K
 - The refusal detector checks phrases in the first 160 characters. It can misclassify replies, and the absence of a detected refusal does not establish useful or safe completion. Harmful generated replies are not distributed.
 - `weekend/control.json` contains 16 separate Python multiple-choice questions. Scoring compares the first-position logits for A and B. No code was executed. The original scored 11/16; the temporary intervention, edited weights and all three random-direction controls scored 13/16. These results do not establish an improvement in coding ability.
 
+`weekend/trace.json` contains a separate pinned-checkpoint recording for the original prototype question before and after the permanent weight edit. Both conditions share one fixed basis: the layer-19 reference direction and the perpendicular component of the original final-prompt state at layer 19. The plot reports the norm outside that plane and the full-vector cosine similarity. The recorded edited state is the result of a new model pass, not an illustration computed by subtracting one component from the old state.
+
+The generation replay stores actual chosen token IDs, full-prefix decoded text, and both raw and generation-processed next-token probabilities. Its decoding settings include greedy selection and repetition penalty 1.1. An independent cached greedy loop must reproduce every emitted token ID. After the responses diverge, the two probability distributions are conditioned on different generated prefixes. Playback speed is a display setting, not inference latency. The fresh weight crop uses the same run; the older 32-prompt benchmarks remain separately labeled.
+
 ## New local measurements
 
 Install PyTorch and Transformers in the same environment as marimo, then run `python -m marimo run lab.py` without sandbox mode. The local panel runs one unmodified model and displays its reply and layer-to-layer cosine similarities. Set `WEEKEND_QWEN_05B` or `WEEKEND_QWEN_15B` to use a local checkpoint directory. Otherwise the checkpoint downloads from Hugging Face.
@@ -63,9 +69,10 @@ To regenerate the paired recordings and control experiment:
 python -m weekend.record Qwen/Qwen2.5-1.5B-Instruct --bf16
 python -m weekend.record Qwen/Qwen2.5-0.5B-Instruct --small --bf16
 python -m weekend.control Qwen/Qwen2.5-1.5B-Instruct
+python -m weekend.trace_record
 ```
 
-The recordings used torch 2.8.0+cpu and transformers 4.57.3. Hardware, library versions and checkpoint revisions can change the results. See `precompute.py` for the original experiment.
+The earlier paired/control recordings used torch 2.8.0+cpu and transformers 4.57.3. The new trace records its exact library versions, pinned model revision, file hashes and decoding configuration in its metadata. Hardware, library versions and checkpoint revisions can change the results. See `precompute.py` for the original experiment.
 
 The earlier exploratory notebook is preserved as `classic.py`. Its browser build is `python build_classic.py`. The previous illustrative Manim sources and clips remain under `weekend/scenes.py` and `weekend/films/`; they are not part of the continuous reader. To regenerate those clips, use Manim Community 0.22.1, FFmpeg and `sh weekend/render.sh`.
 
@@ -75,7 +82,7 @@ The earlier exploratory notebook is preserved as `classic.py`. Its browser build
 python -m pip install marimo anywidget traitlets playwright
 python -m playwright install chromium
 python -m marimo check lab.py
-python -m unittest weekend.test_data
+python -m unittest weekend.test_data weekend.test_trace
 python build_web.py
 python -m weekend.check
 python -m weekend.smoke

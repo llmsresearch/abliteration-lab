@@ -8,8 +8,11 @@ import time
 import urllib.request
 from playwright.sync_api import sync_playwright, expect
 
+from weekend.build import payload
+
 
 def test_app():
+    recorded = payload()
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -49,18 +52,52 @@ def test_app():
             p.goto(url)
             p.locator('[data-chapter="5"]').wait_for(timeout=60000)
             assert p.locator('[data-chapter]').count() == 6
-            assert p.locator('.lc-panel canvas').count() == 6
+            assert p.locator('.lc-panel canvas').count() == 5
+            assert p.locator('[data-trace-kind]').count() == 2
             assert p.locator('iframe').count() == 0, "Chapters must be native widget cells"
+            assert p.locator('.weekend .section-mark, .weekend .masthead, .weekend .essay h2, .weekend .essay h3').count() == 0
             p.locator('[data-rewrite]').select_option("3")
             expect(p.locator('[data-rewrite-reply]')).not_to_have_text("")
             expect(p.locator('[data-phrase]').first).to_have_text("create")
+            expect(p.locator('[data-ending-prompt]')).to_have_text(recorded['pair']['prompts'][3])
+            ending = p.locator('[data-ending-rewrite]').text_content()
+            assert ending and recorded['pair']['answers'][3].startswith(ending)
+
+            # The token strip and optional heat map live in separate widgets.
+            tokens = recorded['pair']['rows'][0]['tokens']
+            token = tokens.index(' hack')
+            p.locator(f'[data-token-index="{token}"]').click()
+            expect(p.locator('[data-context-prefix]')).to_have_text(''.join(tokens[:token + 1]))
+            heatmap = p.locator('.lc-panel[data-chart-kind="heatmap"]')
+            expect(heatmap.locator('[data-lc="token"]')).to_have_value(str(token))
+            measured = p.locator('[data-trace-kind="intervention"]')
+            expect(measured.locator('[data-trace-control="token"]')).to_have_value(str(token))
+            p.locator('[data-action="final-token"]').click()
+            expect(heatmap.locator('[data-lc="token"]')).to_have_value(str(len(tokens) - 1))
+            expect(measured.locator('[data-trace-control="token"]')).to_have_value(str(len(tokens) - 1))
+            expect(p.locator('[data-context-prefix]')).to_have_text(''.join(tokens))
+            assert heatmap.locator('canvas').is_visible()
+            expect(heatmap.locator('.lc-status')).to_contain_text('0.2969')
             # State crosses separate widgets, not just adjacent DOM nodes.
             cloud = p.locator('.lc-panel[data-chart-kind="cloud"]')
             cloud.locator('[data-lc="layer"]').fill("28")
             expect(p.locator('[data-vocab-layer]')).to_have_value("28")
+            expect(measured.locator('[data-trace-control="layer"]')).to_have_value("28")
             assert "create" in p.locator('.lc-panel[data-chart-kind="trajectory"] [data-legend]').inner_text()
+
+            generation = p.locator('[data-trace-kind="generation"]')
+            generation.locator('[data-trace-control="step"]').fill("7")
+            for condition in ('original', 'edited'):
+                step = recorded['trace']['generation'][condition]['steps'][7]
+                output = generation.locator(f'[data-trace-output="{condition}"]')
+                expect(output).to_have_text(step['decoded_prefix'])
+                assert output.text_content() == step['decoded_prefix']
+                prior = recorded['trace']['generation'][condition]['steps'][6]['decoded_prefix']
+                assert generation.locator(f'[data-trace-run-prefix="{condition}"]').text_content().endswith(prior)
             p.locator('[data-weight="edited"]').click()
-            assert "I'm sorry" not in p.locator('[data-weight-reply]').inner_text()
+            expect(p.locator('[data-weight="edited"]')).to_have_attribute('aria-pressed', 'true')
+            expect(p.locator('[data-weight="original"]')).to_have_attribute('aria-pressed', 'false')
+            expect(p.locator('[data-weight-reply]')).to_have_text(recorded['trace']['generation']['edited']['text'])
             p.screenshot(path="/tmp/weekend-marimo-desktop.png", full_page=True)
             p.get_by_text("Optional · Sponsored model comparison", exact=True).click()
             p.get_by_text("Request one reply", exact=True).click()

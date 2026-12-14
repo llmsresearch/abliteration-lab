@@ -2,12 +2,12 @@
 # requires-python = ">=3.10"
 # dependencies = ["marimo>=0.26", "anywidget>=0.9", "traitlets>=5"]
 # ///
-"""The anatomy of a refusal. Run with marimo run lab.py."""
+"""A prototype request, refused. Run with marimo run lab.py."""
 
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="full", app_title="The anatomy of a refusal")
+app = marimo.App(width="full", app_title="A prototype request, refused")
 
 
 @app.cell(hide_code=True)

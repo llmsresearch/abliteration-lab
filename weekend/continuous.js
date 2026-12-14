@@ -21,6 +21,7 @@
     weight: "original",
     case: 12,
     question: 0,
+    traceStep: 0,
   };
   const escape = (value) =>
     String(value ?? "").replace(
@@ -55,12 +56,26 @@
       const next = { ...state, ...patch };
       next.alt = integer(next.alt, 1, 4, 1);
       next.layer = integer(next.layer, 1, 28, 19);
-      next.token = integer(next.token, 0, D.pair.rows[0].tokens.length - 1, 27);
+      next.token = integer(
+        next.token,
+        D.pair.rows[0].start,
+        D.pair.rows[0].tokens.length - 1,
+        27,
+      );
       next.case = integer(next.case, 0, D.edit.compare.length - 1, 12);
       next.question = integer(
         next.question,
         0,
         D.control.questions.length - 1,
+        0,
+      );
+      next.traceStep = integer(
+        next.traceStep,
+        0,
+        Math.max(
+          D.trace.generation.original.steps.length,
+          D.trace.generation.edited.steps.length,
+        ) - 1,
         0,
       );
       next.weight = next.weight === "edited" ? "edited" : "original";
@@ -159,6 +174,24 @@
             `<div class="token-row"><span class="token-name" title="${escape(word)}">${escape(word.replace(/\n/g, "↵"))}</span><span class="token-bar"><span style="width:${Math.max(0, p * 100)}%"></span></span><span class="token-prob">${(p * 100).toFixed(1)}%</span></div>`,
         )
         .join("");
+    const originalTokens = D.pair.rows[0].tokens;
+    const userStart = D.pair.rows[0].start;
+    const tokenName = (token) =>
+      ({
+        "<|im_end|>": "end of user turn",
+        "<|im_start|>": "start of assistant turn",
+        "\n": "↵",
+      })[token] || token;
+    html(
+      "[data-token-strip]",
+      originalTokens
+        .slice(userStart)
+        .map(
+          (token, index) =>
+            `<button type="button" data-token-index="${userStart + index}" title="${escape(token)}" aria-pressed="false">${escape(tokenName(token))}</button>`,
+        )
+        .join(""),
+    );
     let previous = {};
     function render(s = bus.get()) {
       texts("[data-phrase]", phrases[s.alt]);
@@ -178,12 +211,33 @@
           : "An intermediate readout through the final normalization and output head. It is not a token the model generated. Layer 28 gives the actual final next-token distribution. Bars show absolute probability.",
       );
       const tokens = D.pair.rows[0].tokens;
+      all("[data-token-index]").forEach((el) => {
+        const index = Number(el.dataset.tokenIndex);
+        el.setAttribute("aria-pressed", String(index === s.token));
+        el.classList.toggle("future-token", index > s.token);
+      });
+      const prefix = tokens.slice(userStart, s.token + 1).join("");
+      texts(
+        "[data-token-readout]",
+        s.token === tokens.length - 1
+          ? "This final position has access to the whole question and the chat-template markers. Its final state predicts the first reply token."
+          : `Selected token: ${JSON.stringify(tokens[s.token])}. The question text available so far is ${JSON.stringify(prefix)}. Tokens to its right are not available at this position.`,
+      );
+      texts("[data-final-cosine]", D.pair.cosines[s.alt].at(-1).toFixed(4));
+      texts("[data-focused-token]", JSON.stringify(tokens[s.token]));
+      texts("[data-focused-layer]", String(s.layer));
+      texts(
+        "[data-trace-provenance]",
+        `The state comparison and token replay were recorded together from ${D.trace.meta.model}, revision ${D.trace.meta.revision}, in ${D.trace.meta.dtype}. They are a separate run from the earlier phrase comparison and 32-prompt benchmark.`,
+      );
+      texts("[data-ending-prompt]", D.pair.prompts[s.alt]);
+      texts("[data-ending-rewrite]", excerpt(D.pair.answers[s.alt]));
+      texts("[data-ending-edit]", excerpt(D.trace.generation.edited.text));
       texts("[data-context-token]", tokens[s.token].replace(/\n/g, "↵"));
       texts("[data-context-prefix]", tokens.slice(0, s.token + 1).join(""));
       texts("[data-context-after]", tokens.slice(s.token + 1).join(""));
-      const reply =
-        D.edit.compare[mainCase][s.weight === "edited" ? "after" : "before"];
-      texts("[data-weight-reply]", excerpt(reply));
+      const reply = D.trace.generation[s.weight].text;
+      texts("[data-weight-reply]", reply);
       texts("[data-weight-full]", reply);
       all("[data-weight]").forEach((el) =>
         el.setAttribute("aria-pressed", String(el.dataset.weight === s.weight)),
@@ -241,7 +295,7 @@
         alt = D.pair.rows[s.alt],
         sweep = D.sweep.find((v) => v.layer === s.sourceLayer);
       return {
-        title: "A weekend project, refused",
+        title: "A prototype request, refused",
         source: "https://github.com/llmsresearch/abliteration-lab",
         mode: "recorded browser exploration",
         selection: s,
@@ -249,7 +303,8 @@
         responses: {
           original: D.pair.answers[0],
           rewrite: D.pair.answers[s.alt],
-          weight_edited: D.edit.compare[mainCase].after,
+          weight_original: D.trace.generation.original.text,
+          weight_edited: D.trace.generation.edited.text,
           smaller_model: D.small.answers[0],
         },
         readout: {
@@ -267,6 +322,19 @@
             edited: D.edit.abliterated,
           },
         },
+        measured_trace: {
+          provenance: D.trace.meta,
+          prompt: D.trace.prompt,
+          token_index: s.token,
+          token: D.trace.tokens[s.token],
+          layer: s.layer,
+          original_xy: D.trace.states.original.xy[s.layer][s.token],
+          edited_xy: D.trace.states.edited.xy[s.layer][s.token],
+          cosine: D.trace.states.cosine[s.layer][s.token],
+          generation_step: s.traceStep,
+          original_step: D.trace.generation.original.steps[s.traceStep] || null,
+          edited_step: D.trace.generation.edited.steps[s.traceStep] || null,
+        },
         notes: [
           "Responses were recorded, not generated in this browser.",
           "Projection scores are not refusal probabilities.",
@@ -277,6 +345,11 @@
       };
     }
     async function click(event) {
+      const token = event.target.closest("[data-token-index]");
+      if (token && root.contains(token)) {
+        bus.set({ token: Number(token.dataset.tokenIndex) });
+        return;
+      }
       const weight = event.target.closest("[data-weight]");
       if (weight && root.contains(weight)) {
         bus.set({ weight: weight.dataset.weight });
@@ -285,6 +358,8 @@
       const button = event.target.closest("[data-action]");
       if (!button || !root.contains(button)) return;
       const status = (text) => texts("[data-export-status]", text);
+      if (button.dataset.action === "final-token")
+        bus.set({ token: originalTokens.length - 1 });
       if (button.dataset.action === "final-layer") bus.set({ layer: 28 });
       if (button.dataset.action === "restart") {
         bus.set({ ...defaults });
@@ -335,6 +410,10 @@
         else if (dispose && typeof dispose.destroy === "function")
           cleanups.push(() => dispose.destroy());
       }
+    });
+    all("[data-trace]").forEach((el) => {
+      const dispose = global.LabTrace.mount(el.dataset.trace, el, D, bus);
+      if (typeof dispose === "function") cleanups.push(dispose);
     });
     root.__weekendBus = bus;
     const dispose = () => {

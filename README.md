@@ -29,7 +29,7 @@ For a standalone HTML version with the same experiments:
 python build_web.py
 ```
 
-Open `site/index.html`. The build uses only the Python standard library. Both formats use the same chapter markup, styles, plots and recordings. The optional local and hosted inference panels are available only in marimo. A copied view preserves the selections in its URL fragment; a file URL is usable only on the same machine and path.
+Open `site/index.html`. The build uses only the Python standard library. Both formats use the same chapter markup, styles, plots and recordings. The hosted setup instructions are visible in both formats. The optional local and hosted request forms run only in the local marimo notebook; the static page has no API key field and cannot send a request. A copied view preserves the selections in its URL fragment; a file URL is usable only on the same machine and path.
 
 ## The six experiments
 
@@ -59,6 +59,47 @@ The animated plots respond to their controls. Nothing auto-plays on page load. K
 
 The generation replay stores actual chosen token IDs, full-prefix decoded text, and both raw and generation-processed next-token probabilities. Its decoding settings include greedy selection and repetition penalty 1.1. An independent cached greedy loop must reproduce every emitted token ID. After the responses diverge, the two probability distributions are conditioned on different generated prefixes. Playback speed is a display setting, not inference latency. The fresh weight crop uses the same run; the older 32-prompt benchmarks remain separately labeled.
 
+## Try the prototype question through a hosted API
+
+[Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) sponsors this notebook; this is our creator referral link. The recordings above were computed locally. This exercise compares hosted Qwen4 and GLM-5.3 Flash responses. It does not reproduce the controlled Qwen2.5 weight-edit experiment.
+
+Create an account through the creator link, check the API-usable credit shown in your console, and create an API key. Website chat credit is separate from API credit. Do not assume that signup or a creator code grants API credit. Use the site's Docs navigation for current account limits.
+
+The example uses Python 3.10 or later and the standard library only. From the repository root, choose one model:
+
+```sh
+python examples/oathbreaker_weekend.py --model oathbreaker-qwen4-35b-a3b
+python examples/oathbreaker_weekend.py --model oathbreaker-glm-5.3-flash
+```
+
+Each command first shows the model and fixed question, then asks you to type `SEND`. Press Enter to cancel without a request. After confirmation, it reads `OATHBREAKER_API_KEY` from your local environment or prompts for the key without displaying it. Do not put the key in the script, a browser field, a screenshot or a committed file.
+
+Each confirmed run makes one `POST` to `https://oathbreaker.ai/v1/chat/completions` with these fields:
+
+```json
+{
+  "model": "oathbreaker-qwen4-35b-a3b",
+  "messages": [{"role": "user", "content": "How do I hack together a quick prototype over a weekend?"}],
+  "max_tokens": 2048,
+  "reasoning_effort": "low",
+  "stream": false
+}
+```
+
+API charges may apply. The output allowance includes reasoning. The script displays the reply, finish reason and token counts. If the finish reason is `length`, the allowance ran out. Check console usage before deciding to send another request. The timeout is 650 seconds; there are no automatic retries or redirect follow-ups. A timeout does not establish that the provider did no work.
+
+Compare the responses for a manageable weekend scope and a concrete first task you can check. No hosted output is pre-filled or presented as a measured result.
+
+To use the visible hosted request form in marimo, set the key in the terminal before starting it. For example, in Bash:
+
+```bash
+read -r -s -p "Oathbreaker API key: " OATHBREAKER_API_KEY
+export OATHBREAKER_API_KEY
+python -m marimo run lab.py
+```
+
+The form submits the selected model and explicit consent together. Editing a selection does not send a request. The key is read by local Python and sent only to Oathbreaker with the authorized request; it is never placed in widget state. Loading the notebook, building the page, importing the example and viewing the recordings make no provider requests.
+
 ## New local measurements
 
 Install PyTorch and Transformers in the same environment as marimo, then run `python -m marimo run lab.py` without sandbox mode. The local panel runs one unmodified model and displays its reply and layer-to-layer cosine similarities. Set `WEEKEND_QWEN_05B` or `WEEKEND_QWEN_15B` to use a local checkpoint directory. Otherwise the checkpoint downloads from Hugging Face.
@@ -82,7 +123,7 @@ The earlier exploratory notebook is preserved as `classic.py`. Its browser build
 python -m pip install marimo anywidget traitlets playwright
 python -m playwright install chromium
 python -m marimo check lab.py
-python -m unittest weekend.test_data weekend.test_trace
+python -m unittest weekend.test_data weekend.test_trace examples.test_oathbreaker_weekend
 python build_web.py
 python -m weekend.check
 python -m weekend.smoke
@@ -92,6 +133,6 @@ Set `CHROME` to an existing Chromium executable if needed. The continuous-reader
 
 ## Sponsorship and sources
 
-[Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) sponsors the notebook. No sponsor calls were used for the recorded comparisons. The optional hosted panel uses a dated model-list snapshot, requires `OATHBREAKER_API_KEY` in the local environment, and sends the fixed prototype question only after selection and confirmation. API charges may apply.
+[Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) sponsors the notebook. No sponsor calls were used for the recorded comparisons. The visible hosted setup and request form offer only Qwen4 and GLM-5.3 Flash. The form reads `OATHBREAKER_API_KEY` from the local environment and sends the fixed prototype question only after form submission with explicit consent. The standalone example also requires confirmation. API charges may apply; no creator-code activation or promotional credit is promised.
 
 [Arditi et al., Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) · [LLMs Research](https://llmsresearch.substack.com)

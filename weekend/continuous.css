@@ -1,0 +1,830 @@
+/* The same scope is used by the standalone reader and every native marimo cell. */
+.weekend-page {
+  margin: 0;
+  background: #f5f1e8;
+  color: #202e35;
+}
+.weekend {
+  --paper: #f5f1e8;
+  --ink: #202e35;
+  --muted: #687071;
+  --line: #d4d4c9;
+  --teal: #176a60;
+  --coral: #a84d3d;
+  --gold: #bf9659;
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.62;
+  width: 100%;
+  padding: 0 24px;
+  overflow: hidden;
+  text-align: left;
+  color-scheme: light;
+}
+.weekend * {
+  box-sizing: border-box;
+}
+.weekend .chapter {
+  margin: 0 auto;
+  padding: 12px 0 0;
+  max-width: 960px;
+}
+.weekend .opening {
+  padding-top: 35px;
+}
+.weekend .last-chapter {
+  padding-bottom: 90px;
+}
+.weekend .essay {
+  width: 100%;
+  margin: 0;
+}
+.weekend .essay > p {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
+.weekend p {
+  margin: 0 0 1.22em;
+}
+.weekend strong {
+  font-weight: 700;
+}
+.weekend a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-color: #859c91;
+}
+.weekend a:hover {
+  text-decoration-color: var(--ink);
+}
+.weekend h1,
+.weekend h2,
+.weekend h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 0 0 25px;
+}
+.weekend h1 {
+  font-size: clamp(44px, 5.8vw, 78px);
+  margin: 25px 0 32px;
+  letter-spacing: -0.055em;
+}
+.weekend h2 {
+  font-size: clamp(36px, 4.3vw, 52px);
+}
+.weekend h3 {
+  font-size: 31px;
+  line-height: 1.2;
+  margin-top: 48px;
+  letter-spacing: -0.027em;
+}
+.weekend .dek {
+  font-size: 25px;
+  line-height: 1.48;
+  color: #4a595d;
+}
+.weekend .intro {
+  font-size: 19px;
+  margin-top: 28px;
+  color: #526061;
+}
+.weekend .experiment {
+  width: 100%;
+  margin: 40px 0 48px;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.weekend .prompt-experiment {
+  margin-top: 36px;
+  border-top: 2px solid #36534c;
+}
+.weekend .prompt-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 8px 10px;
+  font-size: 27px;
+  line-height: 1.6;
+  margin: 5px 0 38px;
+  text-align: left;
+}
+.weekend .phrase select {
+  font: inherit;
+  font-weight: 700;
+  color: #176a60;
+  appearance: auto;
+  background: #e2ece0;
+  border: 0;
+  border-bottom: 2px solid #347a67;
+  border-radius: 0;
+  padding: 3px 7px 3px 10px;
+  max-width: 250px;
+}
+.weekend .answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.weekend .answers > article + article {
+  border-left: 1px solid var(--line);
+  padding-left: 36px;
+}
+.weekend .answers p {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.weekend .answer-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #677570;
+}
+.weekend .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: 1px;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+.weekend .coral {
+  background: var(--coral);
+}
+.weekend .teal {
+  background: var(--teal);
+}
+.weekend .caption {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #687573;
+  margin: 22px 0 0;
+  max-width: 100%;
+}
+.weekend .small-details {
+  margin-top: 23px;
+}
+.weekend details summary {
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  list-style-position: inside;
+  margin-left: 0;
+  color: #4a6960;
+  text-decoration: underline;
+  text-decoration-color: #aebdb0;
+  text-underline-offset: 4px;
+}
+.weekend details[open] summary {
+  margin-bottom: 24px;
+}
+.weekend details summary:hover {
+  color: #173f36;
+}
+.weekend details p {
+  font-size: 16px;
+  margin: 15px 0;
+}
+.weekend pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    15px/1.75 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: var(--ink);
+  background: transparent;
+  margin: 15px 0 0;
+  border: 0;
+  padding: 0;
+  tab-size: 2;
+}
+.weekend .disclosure {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #7b827a;
+  margin: 35px 0 0;
+}
+.weekend .instrument {
+  width: 100%;
+  margin: 38px 0 46px;
+  background: #101e2b;
+  border-radius: 3px;
+  padding: 0;
+  color: #e4e8e8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 12px 35px #253a2710;
+  color-scheme: dark;
+  min-height: 250px;
+}
+.weekend .instrument a {
+  color: #a5d9ce;
+}
+.weekend .instrument h2,
+.weekend .instrument h3,
+.weekend .instrument h4 {
+  color: inherit;
+}
+.weekend .instrument p {
+  margin: 0;
+}
+.weekend .instrument pre {
+  color: #c3cdce;
+  font: 12px/1.7 ui-monospace, monospace;
+}
+.weekend .instrument svg {
+  display: block;
+  max-width: 100%;
+}
+.weekend .instrument input[type="range"] {
+  accent-color: #79dfca;
+}
+.weekend .margin-note {
+  border-left: 2px solid #b1beb1;
+  padding: 4px 0 4px 19px;
+  margin: 28px 0;
+}
+.weekend .margin-note summary {
+  margin-left: 13px;
+}
+.weekend .margin-note p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.weekend .equation {
+  font:
+    italic 35px/1.5 Georgia,
+    "Times New Roman",
+    serif;
+  text-align: center;
+  margin: 30px auto 32px;
+  letter-spacing: 0.02em;
+}
+.weekend button,
+.weekend select,
+.weekend input {
+  font-family: Arial, Helvetica, sans-serif;
+}
+.weekend button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid #adb8a9;
+  border-radius: 3px;
+  color: #3a5e50;
+  padding: 9px 13px;
+  font-size: 12px;
+  line-height: 1.5;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.weekend button:hover {
+  background: #e2e8dc;
+  border-color: #728b7c;
+}
+.weekend button:active {
+  transform: translateY(1px);
+}
+.weekend button:focus-visible,
+.weekend select:focus-visible,
+.weekend input:focus-visible,
+.weekend summary:focus-visible,
+.weekend a:focus-visible {
+  outline: 2px solid #c38f39;
+  outline-offset: 5px;
+}
+.weekend input[type="range"] {
+  accent-color: #286e5e;
+  cursor: pointer;
+  min-width: 100px;
+}
+.weekend .tool-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.weekend .tool-row label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.weekend .tool-row output {
+  font-variant-numeric: tabular-nums;
+  min-width: 18px;
+}
+.weekend .vocabulary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+}
+.weekend .vocabulary-grid .answer-label {
+  margin-bottom: 18px;
+}
+.weekend .token-row {
+  display: grid;
+  grid-template-columns: 85px minmax(10px, 1fr) 50px;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+  font:
+    12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.weekend .token-name {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.weekend .token-bar {
+  background: #d8dfd4;
+  height: 7px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.weekend .token-bar > span {
+  background: #55806c;
+  display: block;
+  height: 100%;
+  min-width: 1px;
+  transition: width 0.25s;
+}
+.weekend [data-original-vocab] .token-bar > span {
+  background: #ad7563;
+}
+.weekend .token-prob {
+  text-align: right;
+  color: #7a8077;
+  font-variant-numeric: tabular-nums;
+}
+.weekend blockquote {
+  font-size: 27px;
+  margin: 15px 0 30px;
+  font-style: italic;
+  border: 0;
+  padding: 0;
+  line-height: 1.45;
+}
+.weekend .edit-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 27px;
+}
+.weekend .edit-toggle button {
+  border-radius: 0;
+}
+.weekend .edit-toggle button:first-child {
+  border-radius: 3px 0 0 3px;
+}
+.weekend .edit-toggle button:last-child {
+  border-radius: 0 3px 3px 0;
+  border-left: 0;
+}
+.weekend .edit-toggle button[aria-pressed="true"] {
+  background: #294f43;
+  border-color: #294f43;
+  color: #f7f4e9;
+}
+.weekend .edited-answer {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  width: 100%;
+}
+.weekend .edited-answer p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.55;
+}
+.weekend .outcome-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.weekend .outcome-group h4 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 22px;
+  font-weight: 600;
+}
+.weekend .outcome-row {
+  margin: 16px 0;
+}
+.weekend .outcome-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #6b776d;
+  margin-bottom: 8px;
+}
+.weekend .squares {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 4px;
+  max-width: 360px;
+}
+.weekend .squares span {
+  display: block;
+  height: 13px;
+  background: #b7d0bc;
+  border-radius: 1px;
+}
+.weekend .squares span.refused {
+  background: #ab7461;
+}
+.weekend .case-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #647265;
+  display: block;
+  margin: 24px 0;
+}
+.weekend .case-label select {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  font-size: 13px;
+  background: #ebece3;
+  color: #314c40;
+  border: 1px solid #bcc6b6;
+  padding: 11px 12px;
+  border-radius: 2px;
+  text-overflow: ellipsis;
+}
+.weekend .table-wrap {
+  overflow-x: auto;
+  margin-top: 25px;
+}
+.weekend table {
+  border-collapse: collapse;
+  width: 100%;
+  font:
+    13px/1.6 Arial,
+    Helvetica,
+    sans-serif;
+}
+.weekend th {
+  text-align: left;
+  color: #647063;
+  font-size: 11px;
+  font-weight: 600;
+}
+.weekend td,
+.weekend th {
+  border-bottom: 1px solid #d9dccf;
+  padding: 10px 12px 10px 0;
+}
+.weekend td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.weekend .correct {
+  color: #23664f;
+}
+.weekend .incorrect {
+  color: #a34f3d;
+}
+.weekend .export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 0;
+}
+.weekend .export-actions button:first-child {
+  color: #f5f3e8;
+  background: #294f43;
+  border-color: #294f43;
+}
+.weekend .export-status {
+  min-height: 24px;
+  font:
+    12px/1.6 Arial,
+    Helvetica,
+    sans-serif;
+  color: #4a705e;
+  margin-top: 13px;
+}
+.weekend .source-note {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 55px;
+}
+.weekend .source-note p {
+  font:
+    13px/1.75 Arial,
+    Helvetica,
+    sans-serif;
+  color: #738074;
+}
+.weekend .source-note a {
+  color: #426456;
+}
+.weekend .sr-only {
+  position: absolute !important;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+.weekend .changed {
+  animation: reader-change 0.36s ease-out;
+}
+@keyframes reader-change {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1500px) {
+  .weekend h1 {
+    font-size: 78px;
+  }
+}
+@media (max-width: 760px) {
+  .weekend {
+    font-size: 18px;
+    padding: 0 22px;
+  }
+  .weekend .chapter {
+    padding-top: 12px;
+  }
+  .weekend .opening {
+    padding-top: 26px;
+  }
+  .weekend .essay > p {
+    text-align: left;
+    hyphens: none;
+  }
+  .weekend h1 {
+    font-size: 52px;
+    margin-top: 43px;
+  }
+  .weekend h2 {
+    font-size: 38px;
+  }
+  .weekend .dek {
+    font-size: 22px;
+  }
+  .weekend .prompt-line {
+    font-size: 23px;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 5px 9px;
+    margin-bottom: 28px;
+  }
+  .weekend .answers {
+    gap: 22px;
+  }
+  .weekend .answers > article + article {
+    padding-left: 22px;
+  }
+  .weekend .answers p {
+    font-size: 18px;
+  }
+  .weekend .tool-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+  .weekend .tool-row label {
+    width: 100%;
+  }
+  .weekend .tool-row input {
+    flex: 1;
+  }
+  .weekend .vocabulary-grid {
+    gap: 23px;
+  }
+  .weekend .token-row {
+    grid-template-columns: 60px minmax(10px, 1fr) 43px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .weekend .outcome-grid {
+    gap: 22px;
+  }
+  .weekend .squares {
+    gap: 3px;
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .weekend .squares span {
+    height: 12px;
+  }
+  .weekend .experiment {
+    margin-top: 30px;
+    margin-bottom: 36px;
+    padding: 24px 0;
+  }
+  .weekend .edited-answer p {
+    font-size: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .weekend {
+    padding: 0 19px;
+  }
+  .weekend h1 {
+    font-size: 44px;
+  }
+  .weekend h2 {
+    font-size: 34px;
+  }
+  .weekend .dek {
+    font-size: 21px;
+  }
+  .weekend .answers {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+  .weekend .answers > article + article {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 22px 0 0;
+  }
+  .weekend .vocabulary-grid {
+    gap: 20px;
+    grid-template-columns: 1fr;
+  }
+  .weekend .token-row {
+    grid-template-columns: 70px minmax(10px, 1fr) 50px;
+  }
+  .weekend .outcome-grid {
+    grid-template-columns: 1fr;
+  }
+  .weekend .squares {
+    grid-template-columns: repeat(16, 1fr);
+    max-width: none;
+  }
+  .weekend .export-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .weekend .prompt-line {
+    font-size: 24px;
+    line-height: 1.7;
+  }
+  .weekend .equation {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weekend * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Continuous narrative: the chapter boundaries only separate native cells. */
+.weekend .essay > blockquote {
+  margin: 0 0 28px;
+  padding: 0 0 0 22px;
+  border-left: 2px solid #9eb5a5;
+  font-size: 22px;
+  line-height: 1.6;
+}
+.weekend .essay > .opening-refusal {
+  border-color: #b88b7b;
+  color: #6e4339;
+}
+.weekend .rewrite-answer {
+  margin: 0 0 25px;
+}
+.weekend .caption {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.weekend .answer-label {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.weekend .optional-experiment {
+  width: 100%;
+  padding: 20px 0;
+  margin: 24px 0 34px;
+}
+.weekend .optional-experiment > summary {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.weekend .optional-experiment[open] > summary {
+  margin-bottom: 24px;
+}
+.weekend .optional-experiment .experiment {
+  border: 0;
+  margin: 0;
+  padding: 15px 0;
+}
+.weekend .optional-experiment > p {
+  margin-left: 0;
+  margin-right: 0;
+}
+.weekend .optional-experiment .instrument {
+  margin: 22px 0;
+}
+.weekend .edited-answer p {
+  white-space: pre-wrap;
+  font-size: 20px;
+}
+.weekend .token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.weekend .token-strip button {
+  font:
+    17px/1.45 ui-monospace,
+    monospace;
+  padding: 7px 10px;
+  white-space: pre;
+  border-color: #a1b8aa;
+  background: #e9eee5;
+}
+.weekend .token-strip button[aria-pressed="true"] {
+  background: #295d4c;
+  color: white;
+  border-color: #295d4c;
+}
+.weekend .token-strip .future-token {
+  opacity: 0.48;
+  background: transparent;
+}
+.weekend .token-strip button:hover,
+.weekend .token-strip button:focus-visible {
+  opacity: 1;
+}
+.weekend .token-experiment > p {
+  font-size: 18px;
+}
+.weekend .ending-comparison blockquote {
+  margin: 16px 0;
+  font-style: italic;
+}
+.weekend .ending-comparison .answer-label {
+  color: #285e4c;
+}
+.weekend .sponsor-note {
+  margin-top: 30px;
+  font-size: 16px;
+}
+@media (max-width: 480px) {
+  .weekend .essay > blockquote {
+    font-size: 20px;
+    padding-left: 15px;
+  }
+  .weekend .token-strip {
+    gap: 6px;
+  }
+  .weekend .token-strip button {
+    font-size: 15px;
+    padding: 7px;
+  }
+  .weekend .caption {
+    font-size: 13px;
+  }
+}
+
+.weekend [data-trace-provenance] {
+  overflow-wrap: anywhere;
+}

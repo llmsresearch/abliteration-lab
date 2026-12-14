@@ -17,3 +17,5 @@ CLAUDE.md
 .idea/
 .DS_Store
 Thumbs.db
+.render/
+classic_site/

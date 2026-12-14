@@ -828,3 +828,5 @@
 .weekend [data-trace-provenance] {
   overflow-wrap: anywhere;
 }
+
+.weekend .hosted-setup{border-top:1px solid var(--line);margin-top:42px;padding-top:30px;font-size:17px;line-height:1.7}.weekend .hosted-setup .setup-title{font-size:23px;line-height:1.3;margin-bottom:22px}.weekend .hosted-setup ol{padding-left:24px}.weekend .hosted-setup li{margin-bottom:13px}.weekend .hosted-setup pre{background:#e9ebe1;border:1px solid #d5dccb;padding:16px;margin:22px 0;font-size:12px;line-height:1.8}.weekend .hosted-setup code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}.weekend .hosted-setup td:last-child{text-align:left}.weekend .hosted-setup table{table-layout:fixed}.weekend .hosted-setup td:first-child,.weekend .hosted-setup th:first-child{width:35%}

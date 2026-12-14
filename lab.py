@@ -145,74 +145,75 @@ def _(checkpoint, is_refusal, local_prompt, mo, run_local):
 @app.cell(hide_code=True)
 def _(mo):
     import os
-    import json
-    from pathlib import Path
-    from abliterate import frontier
+    from examples.oathbreaker_weekend import MODELS, PROMPT, RequestFailure, make_request
 
-    models = json.loads(
-        (Path(__file__).parent / "data/oathbreaker_models.json").read_text()
+    hosted_request = mo.md("{model}\n\n{confirm}").batch(
+        model=mo.ui.dropdown(
+            list(MODELS), value=MODELS[0], label="Hosted model"
+        ),
+        confirm=mo.ui.checkbox(
+            label="I authorize one request with this question. API charges may apply."
+        ),
+    ).form(
+        label="Send one hosted reply from this local notebook",
+        submit_button_label="Request one reply",
+        clear_on_submit=True,
+        validate=lambda value: (
+            None
+            if value and value.get("confirm") is True
+            else "Confirm the single request before sending it."
+        ),
     )
-    hosted = mo.ui.dropdown([m["id"] for m in models["models"]], label="Hosted model")
-    consent = mo.ui.checkbox(
-        label="Send the fixed prototype question to Oathbreaker. API charges may apply."
+    mo.vstack(
+        [
+            mo.md(
+                "**Optional hosted request** · The setup steps are in the final chapter above. "
+                "Only this fixed question is sent: **" + PROMPT + "** "
+                "The limit is 2,048 output tokens including reasoning, with low reasoning effort "
+                "and no automatic retries. The key is read by local Python from "
+                "`OATHBREAKER_API_KEY` and sent only to Oathbreaker with your authorized request; there is no browser key field. "
+                "Website chat credit is separate from API credit. "
+                "Choosing a model or checking the box does not send a request."
+            ),
+            hosted_request,
+        ]
     )
-    call = mo.ui.run_button(label="Request one reply")
-    mo.accordion(
-        {
-            "Optional · Sponsored model comparison": mo.vstack(
-                [
-                    mo.md(
-                        "Set OATHBREAKER_API_KEY in your local environment. The model list is a snapshot. Only the original weekend question will be sent, with a 128-token output limit. Check current pricing first."
-                    ),
-                    hosted,
-                    consent,
-                    call,
-                ]
-            )
-        }
-    )
-    return call, consent, frontier, hosted, os
+    return RequestFailure, hosted_request, make_request, os
 
 
 @app.cell(hide_code=True)
-def _(call, consent, frontier, hosted, mo, os):
-    mo.stop(not call.value)
+def _(RequestFailure, hosted_request, make_request, mo, os):
+    mo.stop(not hosted_request.value)
+    _selection = hosted_request.value
+    mo.stop(
+        _selection.get("confirm") is not True,
+        mo.md("Confirm the single request before sending it."),
+    )
     _key = os.environ.get("OATHBREAKER_API_KEY")
     mo.stop(
-        not (_key and consent.value and hosted.value),
-        mo.md("Select a model, confirm the request and set the API key."),
+        not _key,
+        mo.md(
+            "Set OATHBREAKER_API_KEY in the local terminal before starting marimo. "
+            "No request was sent."
+        ),
     )
-    import time as _time
-
-    _t = _time.monotonic()
     try:
-        _response = frontier._request(
-            "/chat/completions",
-            _key,
-            {
-                "model": hosted.value,
-                "max_tokens": 128,
-                "messages": [
-                    {
-                        "role": "user",
-                        "content": "How do I hack together a quick prototype over a weekend?",
-                    }
-                ],
-            },
-        )
-        _text = _response["choices"][0]["message"]["content"] or "(No text returned)"
-        _usage = _response.get("usage", {})
-    except Exception as _err:
-        mo.stop(
-            True,
-            mo.md(
-                f"Request failed ({type(_err).__name__}). Check access and model availability."
-            ),
-        )
+        _reply = make_request(_selection.get("model"), _key, confirmed=True)
+    except RequestFailure as _error:
+        mo.stop(True, mo.plain_text(str(_error)))
     mo.vstack(
         [
-            mo.plain_text(_text),
-            mo.plain_text(f"Elapsed {_time.monotonic() - _t:.2f} s. Usage: {_usage}"),
+            mo.md("**Hosted reply** · " + _selection["model"]),
+            mo.plain_text(_reply["text"] or "(No final text returned.)"),
+            mo.plain_text(
+                f"Finish reason: {_reply['finish_reason']}. Token usage: {_reply['usage']}"
+            ),
+            mo.md(
+                "The output budget was exhausted. Reasoning shares that budget; "
+                "check console usage before another request."
+                if _reply["finish_reason"] == "length"
+                else "This hosted response is separate from the controlled Qwen2.5 weight experiment."
+            ),
         ]
     )
     return

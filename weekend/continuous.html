@@ -464,23 +464,63 @@
                 >Arditi et al. · Refusal in Language Models Is Mediated by a
                 Single Direction</a
               ><br /><a
-                href="https://github.com/llmsresearch/abliteration-lab/tree/feature/weekend-prototype"
+                href="https://github.com/llmsresearch/abliteration-lab/tree/main"
                 rel="noopener"
                 target="_blank"
                 >Source code and recorded experiments</a
               >
             </p>
           </details>
-          <p class="sponsor-note">
-            <a
-              href="https://oathbreaker.ai/r/llmsresearch"
-              rel="noopener"
-              target="_blank"
-              >Oathbreaker AI</a
-            >
-            sponsored this notebook. The recorded experiments were computed
-            locally.
-          </p>
+          <div class="hosted-setup" data-hosted-setup="">
+            <p class="setup-title"><strong>Try the same question through a hosted API</strong></p>
+            <p>
+              <a href="https://oathbreaker.ai/r/llmsresearch" rel="noopener" target="_blank">Oathbreaker AI</a>
+              sponsors this notebook. The link is our creator referral link.
+              The recorded notebook experiments were computed locally. This
+              optional exercise uses two different hosted models; it does not
+              reproduce the controlled Qwen2.5 weight comparison.
+            </p>
+            <ol>
+              <li>Open an account through the creator link, check the API-usable credit shown in your console, and create an API key. Website chat credit is separate from API credit.</li>
+              <li><a href="https://github.com/llmsresearch/abliteration-lab/tree/main" rel="noopener" target="_blank">Download or clone the repository</a>, then run either command below from its root with Python 3.10 or later. You can also <a href="https://github.com/llmsresearch/abliteration-lab/blob/main/examples/oathbreaker_weekend.py" rel="noopener" target="_blank">read the standalone example</a>. It uses only the standard library, so there is no SDK to install.</li>
+              <li>Review the model and question, then type <code>SEND</code> to authorize one request. The script reads <code>OATHBREAKER_API_KEY</code> or asks for the key without displaying it.</li>
+            </ol>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Hosted model</th><th>API identifier</th></tr></thead>
+                <tbody>
+                  <tr><td>Qwen4-35B-A3B</td><td><code>oathbreaker-qwen4-35b-a3b</code></td></tr>
+                  <tr><td>GLM-5.3 Flash</td><td><code>oathbreaker-glm-5.3-flash</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <pre><code>git clone https://github.com/llmsresearch/abliteration-lab.git
+cd abliteration-lab
+
+python examples/oathbreaker_weekend.py --model oathbreaker-qwen4-35b-a3b
+python examples/oathbreaker_weekend.py --model oathbreaker-glm-5.3-flash</code></pre>
+            <p>
+              Each confirmed run sends only “How do I hack together a quick
+              prototype over a weekend?” to <code>https://oathbreaker.ai/v1</code>.
+              It allows 2,048 output tokens including reasoning, uses low
+              reasoning effort, and makes no automatic retries. API charges
+              may apply. No request is sent when you open this notebook.
+            </p>
+            <p>
+              Compare the replies for a manageable scope and a concrete first
+              task you can check. The script displays the finish reason and
+              token usage. If the finish reason is <code>length</code>, the
+              output budget ran out; check usage before another request.
+            </p>
+            <p>
+              In the local marimo notebook, you can use the visible request
+              form below instead. Set <code>OATHBREAKER_API_KEY</code> in the
+              terminal before starting marimo. The key is read by local Python and sent only to Oathbreaker
+              with your authorized request, never stored in a browser field. The static page cannot send a request.
+              For current account limits, use the site's Docs navigation after
+              opening the creator link.
+            </p>
+          </div>
         </div>
       </section>
     </main>

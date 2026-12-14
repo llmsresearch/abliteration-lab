@@ -1,6 +1,7 @@
 """End-to-end marimo smoke test. Set WEEKEND_QWEN_05B to exercise real local inference."""
 
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -99,11 +100,33 @@ def test_app():
             expect(p.locator('[data-weight="original"]')).to_have_attribute('aria-pressed', 'false')
             expect(p.locator('[data-weight-reply]')).to_have_text(recorded['trace']['generation']['edited']['text'])
             p.screenshot(path="/tmp/weekend-marimo-desktop.png", full_page=True)
-            p.get_by_text("Optional · Sponsored model comparison", exact=True).click()
-            p.get_by_text("Request one reply", exact=True).click()
-            p.get_by_text(
-                "Select a model, confirm the request and set the API key."
-            ).wait_for()
+            setup = p.locator('[data-hosted-setup]')
+            expect(setup).to_be_visible()
+            assert setup.locator('a[href*="oathbreaker.ai"]').evaluate_all(
+                "els => els.every(el => el.href === 'https://oathbreaker.ai/r/llmsresearch')"
+            )
+            form = p.locator('marimo-form').filter(has_text="Send one hosted reply from this local notebook")
+            submit = p.get_by_role("button", name="Request one reply", exact=True)
+            expect(submit).to_be_visible()
+            approval = p.get_by_role("checkbox", name=re.compile("I authorize one request"))
+            missing_key = p.get_by_text(
+                "Set OATHBREAKER_API_KEY in the local terminal before starting marimo. No request was sent.", exact=True
+            )
+            expect(approval).not_to_be_checked()
+            submit.click()
+            expect(p.get_by_text("Confirm the single request before sending it.", exact=True)).to_be_visible()
+            expect(missing_key).to_have_count(0)
+            approval.check()
+            # Consent alone is a frontend edit, not a submitted API request.
+            expect(missing_key).to_have_count(0)
+            submit.click()
+            expect(missing_key).to_be_visible()
+            expect(approval).not_to_be_checked()
+            # Reset consent is required for each later submission.
+            p.get_by_role("combobox", name="Hosted model", exact=True).select_option("oathbreaker-glm-5.3-flash")
+            expect(approval).not_to_be_checked()
+            submit.click()
+            expect(p.get_by_text("Confirm the single request before sending it.", exact=True)).to_be_visible()
             assert not network
             if os.getenv("WEEKEND_QWEN_05B"):
                 p.get_by_text(

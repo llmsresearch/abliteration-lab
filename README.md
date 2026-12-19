@@ -61,9 +61,11 @@ The generation replay stores actual chosen token IDs, full-prefix decoded text, 
 
 ## Try the prototype question through a hosted API
 
-[Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) sponsors this notebook; this is our creator referral link. The recordings above were computed locally. This exercise compares hosted Qwen4 and GLM-5.3 Flash responses. It does not reproduce the controlled Qwen2.5 weight-edit experiment.
+[Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) sponsors this notebook. We may earn a commission on eligible purchases through this link or the code `llmsresearch`. If you signed up another way, enter the code before starting your first purchase. A first purchase of $20 or more before tax through the link or code earns 5% extra credit, up to $5.
 
-Create an account through the creator link, check the API-usable credit shown in your console, and create an API key. Website chat credit is separate from API credit. Do not assume that signup or a creator code grants API credit. Use the site's Docs navigation for current account limits.
+The recordings above used local Qwen2.5 models. This optional exercise asks two hosted models the same question. Compare the plans they suggest. Changing models also changes the training and weights, so this comparison cannot isolate the effect of the edit.
+
+Sign in to Oathbreaker in your browser and create your **first API key on the account page**. New accounts can receive a one-time $0.10 API trial without a card. All new accounts share a daily limit, so the trial can run out. Keys created through the desktop app or MCP sign-in don’t qualify. Check your API balance after creating the key. Website chat credit is separate. Prepaid credit starts at $5. You can explore all six recorded experiments without an account.
 
 The example uses Python 3.10 or later and the standard library only. From the repository root, choose one model:
 
@@ -100,6 +102,12 @@ python -m marimo run lab.py
 
 The form submits the selected model and explicit consent together. Editing a selection does not send a request. The key is read by local Python and sent only to Oathbreaker with the authorized request; it is never placed in widget state. Loading the notebook, building the page, importing the example and viewing the recordings make no provider requests.
 
+### Try the same question in OpenCode
+
+If you already use OpenCode, run `opencode --version` and match the provider settings to your version at `https://oathbreaker.ai/agents/opencode`. In an empty folder, save the matching provider block in `opencode.json`. Set `OATHBREAKER_API_KEY` in your terminal and keep the key out of the file. An agent can make multiple billable calls.
+
+Run `opencode --model oathbreaker/oathbreaker-qwen4-35b-a3b`, switch to Plan mode and ask “How do I hack together a quick prototype over a weekend?” Decline tool requests. If you have credit left, start a fresh session, choose `oathbreaker-glm-5.3-flash` via `/models` and repeat in Plan mode. Which answer gives you a first step you can finish and test on Saturday morning?
+
 ## New local measurements
 
 Install PyTorch and Transformers in the same environment as marimo, then run `python -m marimo run lab.py` without sandbox mode. The local panel runs one unmodified model and displays its reply and layer-to-layer cosine similarities. Set `WEEKEND_QWEN_05B` or `WEEKEND_QWEN_15B` to use a local checkpoint directory. Otherwise the checkpoint downloads from Hugging Face.
@@ -133,6 +141,6 @@ Set `CHROME` to an existing Chromium executable if needed. The continuous-reader
 
 ## Sponsorship and sources
 
-[Oathbreaker AI](https://oathbreaker.ai/r/llmsresearch) sponsors the notebook. No sponsor calls were used for the recorded comparisons. The visible hosted setup and request form offer only Qwen4 and GLM-5.3 Flash. The form reads `OATHBREAKER_API_KEY` from the local environment and sends the fixed prototype question only after form submission with explicit consent. The standalone example also requires confirmation. API charges may apply; no creator-code activation or promotional credit is promised.
+Oathbreaker AI sponsors the optional hosted exercise. All recorded comparisons were run locally.
 
 [Arditi et al., Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) · [LLMs Research](https://llmsresearch.substack.com)
